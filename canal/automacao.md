@@ -75,8 +75,9 @@ Aulas longas do curso continuam sendo só gravadas por você: é o que dá a ret
   com swing e chiado de vinil; nenhum sample de terceiros, então sem licença nem Content ID). 4 faixas de 8 min em `clipes/dados/trilhas/*.flac`;
   cada vídeo pega sempre a mesma (pelo id). Na montagem a trilha entra a −18 dB, abaixa mais quando a voz fala (sidechain) e sai em fade.
   Config em `clipes/dados/trilha.json` (`volumeDb`, `ativa`). Faixa nova: `python voz/lofi.py dados/trilhas/lofi-5.wav 5 8` e converter pra FLAC.
-- **Vídeos já publicados ficam como estão** (decisão de 07/12): o YouTube não troca o áudio de vídeo publicado, reenviar perde views e
-  comentários e gasta ~2.200 unidades de cota por vídeo. Só vale refazer algum explicador que começar a performar.
+- **Refazer vídeo publicado** (status `"refazer"` na pauta): a esteira re-renderiza com o mesmo roteiro (voz/trilha atuais), sobe a versão nova
+  com o mesmo título, descrição e playlist, coloca ela na posição da antiga e deixa a antiga **privada** (não apaga; dá pra voltar no Studio).
+  O id antigo fica em `videoIdAntigo`. Em 07/12 os 20 vídeos gerados foram refeitos com a voz nova + lofi (somavam 251 views, nenhum comentário).
 - Licenças: Kokoro (Apache 2.0) e Chatterbox (MIT) permitem uso comercial. O F5-TTS pt-BR foi descartado: licença não comercial.
 
 ## Playlists (06/12/2026)
