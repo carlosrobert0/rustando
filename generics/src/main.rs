@@ -1,16 +1,33 @@
-struct Point<T> {
-    x: T,
-    y: T,
-}
+pub trait Summary {
+    fn summary_author(&self) -> String;
 
-impl<T> Point<T> {
-    fn x(&self) -> &T {
-        &self.x
+    fn summarize(&self) -> String {
+        format!("(Leia mais de {}...)", self.summary_author())
     }
 }
 
-impl Point<f32> {
-    fn distance_from_origin(&self) -> f32 {
-        (self.x.powi(2) + self.y.powi(2)).sqrt()
+pub struct SocialPost {
+    pub username: String,
+    pub content: String,
+    pub reply: bool,
+    pub repost: bool,
+}
+
+impl Summary for SocialPost {
+    fn summary_author(&self) -> String {
+        format!("@{}", self.username)
     }
+
+    // summarize vem de forma padrao
+}
+
+fn main() {
+    let social_post = SocialPost {
+        username: "carlos".to_string(),
+        content: "test content".to_string(),
+        reply: true,
+        repost: true
+    };
+
+    print!("{}", social_post.summarize())
 }

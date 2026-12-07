@@ -1,0 +1,332 @@
+Fala galera, beleza? Então trazendo aqui para vocês, né, continuando a aula ali, a gente viu na aula
+passada o generics, então, né, nas structs e também nos métodos. E aí a gente viu o que
+que acontece. Isso, será que pode ter uma perca de performance, né? E a resposta é não, essa
+questão das tipagens que a gente faz aqui. Elas não têm uma perca de performance, o
+custo de performance, né? Aqui eles chamam de monomorfização, que é essa questão aí, né,
+de olhar os tipos ali, né, que são concretos e ele gera ali uma versão especializada para
+aqueles tipos. Seria a mesma coisa de dizer que o Rush, ele faz a inferência dos tipos
+mesmo ali sem você definir. E quando você define eles aqui, isso também não tem nenhum
+custo de performance, porque o próprio Rush, ele já faz essa inferência de tipo. E aqui no Rush,
+eles chamam de monomorfização. Por exemplo, eu tenho aqui, né, vou ter uma função main aqui só
+de não ficar tendo esse erro toda hora. E aqui, né, dentro dessa função main, a gente tem, então,
+duas chamadas, né? Aqui, se a gente pegar e fazer o print disso, na prática, o que que eles vão ser?
+Aqui mesmo, o próprio, a própria IDE, né, o próprio código, ele já fala para a gente, ele já mostra aqui a
+diferença desse tipo. Que esse tipo é de um enum, que é o option, e ele, quando ele tiver um valor, né, ele pode ser um i32,
+um i32, que no caso aqui é um inteiro. Agora que a gente passa um valor que é um float, ele já inferiu que esse
+valor aqui é um valor float. Essa estrutura aqui, a gente utilizando o some, é a estrutura do enum option, né,
+que é para quando tiver algum valor, você passa dentro desse some, e quando não tiver nenhum valor, você passa o none.
+Então, na prática, ele vira isso daqui, né, é um enum, onde quando é o some, ele vai ter esse valor, e quando é none, vai ser none mesmo.
+E o que que acontece? Só a gente passando o valor aqui, o rush, ele já faz a inferência dos tipos para a gente, ele já faz ali a
+monomorfização, que chama. Beleza? Então, agora a gente já viu sobre os genéricos, e agora a gente vai entender um pouco sobre os
+traits. E os traits, é, e o que eles são, na verdade, né? Os traits, eles nada mais são do que uma espécie de
+contrato. Ele é um conjunto de métodos que um tipo precisa ter. Por exemplo, se você vem de outra linguagem, né, ele é
+parecido ali com a interface, né, a interface ali no TypeScript, mas com alguns superpoderes, né.
+Na interface ali, né, nas tipagens, a gente passa qual é o método dele, que ele vai precisar, que quem utilizar esse
+trait, vai precisar implementar para seguir o mesmo contrato. Beleza? Então a gente vai entender aqui como que funciona os
+traits. Beleza? Então, pessoal, essa aula eu vou fazer uma aula um pouco diferente, e aí, se vocês gostarem, a gente continua, senão a gente volta para o outro padrão.
+É, eu vou fazer a aula aqui, nesse caso, escrevendo o código junto com vocês, beleza?
+Então aqui, ó, agora, então, tá escrevendo esse código, que é onde a gente vai estar utilizando o trait.
+Então, como a gente viu, o trait, ele é uma espécie de contrato, uma espécie de interface, onde a gente define ali os métodos,
+as funções, né, que quem utilizar essa interface, eles vão ter que implementar, beleza? Então, na prática, bora escrever aqui.
+Vou escrever um trait, a sintaxe, para escrever, é a palavra reservada, trait mesmo, e esse trait vai ser público.
+Então, eu vou escrever pub, trait, summary.
+É um contrato aqui, que ele vai ter uma função que vai fazer esse summarize, que é um resumo, certo?
+Que vai receber aqui, então, um self, que vai ser ele mesmo, e o retorno vai ser uma stream, beleza?
+Então, aqui, ó, observando, o que a gente fez? A gente definiu um trait, né, a gente definiu um contrato,
+e a gente falou que esse trait, ele vai ter uma função, que essa função, ela vai receber como primeiro parâmetro
+o próprio trait, o próprio objeto em si, e vai retornar uma string, beleza?
+Agora, aqui, a gente vai criar uma struct, chamada news article, tipo de novos artigos ali,
+e a gente vai, né, definir os tipos dessa estrutura.
+Então, aqui, a gente vai ter o headline, que é uma string, a gente vai ter o location,
+o autor, o autor, a gente vai ter aqui também o content, e todos eles vão ser do tipo string.
+Beleza? Então, aqui, a gente definiu um contrato, a gente definiu um trait,
+que quem utilizar esse contrato vai ter que implementar essa função chamada summarize.
+A gente criou uma struct, chamada news article, que dentro dessa estrutura aqui,
+a gente vai ter que ter as propriedades de headline, location, autor, content,
+e agora a gente vai estar implementando essa trait dentro da nossa struct.
+Ou seja, a gente vai trazer o comportamento que o contrato, que a trait tipa, que a trait define,
+que precisa ter, que é o summarize, aqui para dentro da nossa struct, chamada news article.
+Então, a gente vai implementar a trait para o nosso for, para a nossa struct.
+E agora, aqui dentro, a gente vai fazer a implementação desse método que o contrato, que a trait, declara.
+Aqui dentro eu vou ter a função summarize, e vai receber o self, vai retornar a string,
+e aqui dentro a gente tem a formatação aqui dentro do nosso resumo em si.
+Então, aqui eu posso colocar aqui, por exemplo, headline, for,
+aí eu coloco aqui o autor,
+coloco o autor,
+e aqui dentro também eu vou estar colocando a location.
+Beleza.
+Agora aqui, fora das aspas duplas,
+eu passo os valores,
+e esses valores, eles são em ordem,
+lembrando.
+Beleza.
+E agora, então, aqui,
+a gente já tem
+uma implementação
+da função ali de resumo,
+de summarize,
+aqui para a nossa struct de artigo,
+de novos artigos.
+Agora aqui,
+por exemplo,
+eu vou criar uma outra estrutura,
+que essa estrutura eu vou chamar de social post,
+que é o post ali social.
+Essa estrutura vai ter username,
+que vai ser string,
+content,
+que vai ser string também,
+a gente vai ter aqui o replay,
+que vai ser também um booleano,
+e a gente vai ter aqui o repost,
+que também vai ser um booleano.
+O que é um booleano?
+Beleza.
+Agora, o que que acontece?
+Eu posso implementar
+esse trade,
+eu posso implementar
+essa interface,
+eu posso implementar
+esse contrato
+para mais de
+umas estruturas.
+Por exemplo,
+eu criei essa trade,
+que é o contrato
+aqui dentro,
+o contrato,
+ele definiu
+que quem,
+independente de quem
+implemente isso,
+vai ter que implementar
+essa função
+chamada summarize,
+e essa
+implementação aqui,
+ela vai ser independente
+do tipo de estrutura
+que a pessoa tiver.
+Quem,
+a estrutura que pegar
+esse trade,
+é que vai implementar
+essa função
+que o trade
+disponibiliza.
+A gente fez isso
+com a estrutura
+de new article
+e aqui também
+a gente vai fazer
+a mesma coisa,
+implementar
+esse método
+de summarize,
+aqui agora
+para a struct
+de social post.
+Então,
+a gente vai implementar
+a trade summary
+para a struct
+social post
+e aqui dentro
+a gente vai
+implementar
+a função
+que a trade
+define
+que deve ser
+implementada
+no objeto
+que for,
+na implementação
+ali que for
+utilizar a trade
+que nesse caso
+está sendo implementada.
+E aqui dentro,
+eu vou fazer
+um formato
+só que
+para esse caso
+aqui
+a mensagem
+vai ser diferente.
+Então,
+aqui eu coloco
+o autor
+do username
+e aqui
+eu vou colocar
+o conteúdo
+também.
+Beleza.
+então,
+aqui a gente viu
+a implementação
+de uma
+trade
+a gente
+viu que
+as
+trades
+elas são
+a gente
+viu então
+que a
+trade
+é semelhante,
+é uma estrutura
+semelhante
+às interfaces
+em outras
+linguagens
+de programação
+e até mesmo
+na programação
+orientada
+a objetos
+que a gente
+tem lá
+as interfaces
+que são
+estruturas
+que disponibilizam
+métodos
+para
+um determinado
+para uma
+determinada
+ação
+né
+então aqui
+no caso
+a gente tem
+o trade
+de summary
+e dentro
+dele
+a gente
+definiu
+uma função
+que esse
+trade
+deve ter
+que é
+summarize
+e quem
+implementar
+esse
+trade
+ele pode
+fazer a mensagem
+de forma
+diferente
+ele pode
+tratar isso
+de forma
+diferente
+aqui a gente
+definiu
+a trade
+summary
+com a função
+de summarize
+aqui embaixo
+a gente
+definiu
+a estrutura
+de news articles
+de novos artigos
+e a gente
+fez então
+uma implementação
+dessa
+trade
+para a estrutura
+que a gente
+criou
+dando o mesmo
+comportamento
+que a trade
+disponibiliza
+agora para
+essa
+struct
+e aqui
+a gente
+utiliza a função
+dela
+e consegue
+enviar
+aqui
+retornar
+uma função
+com os dados
+da struct
+logo aqui
+para baixo
+a gente
+criou a struct
+chamada
+social post
+e fez a
+implementação
+também da
+trade
+de summary
+e aqui
+dentro
+a gente
+implementou
+o seu método
+chamado
+summarize
+e aqui
+a gente
+fez uma
+exportação
+um retorno
+de uma
+mensagem
+diferente
+só que
+utilizando
+aqui agora
+a mesma
+coisa
+os dados
+da struct
+que a gente
+acabou de
+implementar
+aqui
+então a gente
+fez duas
+struct
+diferentes
+implementando
+um método
+o comportamento
+dessa
+trade
+beleza
+então pessoal
+na próxima aula
+eu vou continuar
+falando sobre as
+implementações
+de trade
+e tudo mais
+e até a próxima
+pessoal
+essa foi a parte
+1 dos trade
+e bora
+para a prima
+então
+valeu
+obrigado

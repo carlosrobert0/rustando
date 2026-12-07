@@ -1,0 +1,56 @@
+Fala desenvolvedor, tudo certo? Nessa aula aqui a gente vai ver como que funciona a implementação
+padrão dentro das trades. Dentro das trades a gente tem ali uma forma de fazer implementação
+padrão e essa implementação padrão ela pode chamar outros métodos da trade que não tem
+implementação padrão. É uma forma que a gente tem de fazer, escrever mais códigos, só que um
+comportamento mais de herança para os outros métodos também. E é exatamente isso que a
+trade chamada iterator faz. É uma trade que o Rush já disponibiliza para a gente, que ela
+faz esse esquema de iteração, um esquema de herança para a gente conseguir fazer a implementação
+padrão dentro de um método da trade e essa implementação padrão chamar outros métodos
+de um método da trade. Dessa forma reduzindo ali o código e tudo mais. Beleza? Então pessoal, nessa
+forma aqui eu vou estar voltando aqui no Ctrl+Z de tudo que eu já fiz. Vou dar um Ctrl+Z rapidinho
+aqui para a gente ir vendo. E dessa aula aqui eu só vou fazer dessa forma, mas depois eu vou fazer uma aula
+também de novo, se vocês quiserem, já escrevendo tudo novamente. É tranquilo. Mas aqui pessoal, então vamos
+explicando aqui a nossa aula, explicando como que funciona a implementação padrão de um
+trade aqui dentro do Rust. Beleza? De início a gente vê que a gente tem, então, o nosso
+trade chamado Summary. Esse trade chamado Summary, dentro dele a gente tem um método. Esse método, ele não tem
+implementação. Esse método, ele tem apenas tipagem. Ele tipa para a gente que esse método, ele vai receber um
+parâmetro que é um self, ou seja, a estrutura que foi implementar esse trade e ele vai retornar um string. Aqui dentro não tem
+nenhuma implementação. Para a gente implementar, a gente tem que fazer, é, abrir as chaves e dentro do corpo ali da
+função, a gente faz a implementação. Beleza? Então, ó, vamos tá iniciando aqui. Eu vou criar um novo método chamado
+SummaryAuthor. Esse método, ele também vai receber um parâmetro self, que vai ser a estrutura que vai chamar ele e vai tá retornando uma
+string. Certo? Beleza? Agora, eu vou tá transformando esse método Summary em um método, é, com implementação padrão. Essa implementação padrão, o, é, é, a
+struct que chamar esse método, ele já vai ter essa implementação que a gente vai acabar de fazer agora. Então, aqui dentro da
+implementação do método, pra gente implementar, a gente precisa, então, abrir as chaves e dentro das chaves, a gente escreve o que a gente quer.
+É, dessa forma, eu vou tá apenas fazendo uma formatação de texto e vou tá, é, chamando a nossa, o nosso método
+SummaryAuthor, dentro dessa, é, formatação de texto. Então, aqui dentro, eu tenho aqui, né, ó, leia mais de, e dentro do, do
+nossa chaves, dentro aqui do format, é onde a gente vai referenciar o que que a gente quer passar aqui dentro. Nesse caso, vai ser o
+nosso método SummaryAuthor. E perceba que aqui dentro, a gente acabou de criar, então, uma
+implementação de um método, uma implementação padrão de um método, de uma
+trait, e, e dentro dessa implementação padrão, a gente referenciou outro método, que
+também é dessa trait, e esse método, ele não é, ele não tem uma implementação aqui dentro dele. A
+implementação dele tá em outro lugar. Então, a gente vai continuando aqui. É, agora eu vou tá removendo, né, a
+struct que não precisa, e vou tá deixando só essa de SummaryPost. E aí, dentro dessa struct
+aqui, de SocialPost, eu vou tá fazendo a implementação do método SummaryAuthor, que é o que não tem
+implementação ainda. A implementação padrão é pro método Summary, onde ele faz a
+formatação do texto e referencia o método, é, que está aqui abstrato, sem
+implementação. Dentro aqui, então, é, dessa implementação, a gente vai fazer a
+implementação do SummaryAuthor. E a gente vai fazer um format normal, passando um
+arroba e o valor aqui do, do username, certo? E então, é, tudo aqui, né, agora, dessa
+struct, é, o próprio Summary, ele, ele já vem, é, meio que de graça pra essa
+struct aqui. A gente não precisa fazer a implementação, porque a implementação
+padrão, a gente já fez dentro da própria trait. Agora, continuando aqui, é, eu vou tá
+criando uma função main, só pra gente ver a execução desse, é, dessa
+funcionalidade, desse método, pra vocês verem retornando na tela. Então, aqui, eu vou
+tá criando uma variável chamada SocialPost e vou tá implementando a nossa
+struct de SocialPost. Pra essa struct, eu vou passar os valores aqui de username,
+Carlos, content e os valores de reply e post. E agora, dentro dessa struct, eu
+consigo estar, é, acessando, então, os métodos daquela trait. A gente, então, tem o
+comportamento daquela trait. E daquela trait, eu vou estar retornando aqui pra gente, a
+função chamada Summarize. Essa função Summarize, a gente vai ver, é, a concatenação
+dela acontecendo. A implementação padrão dentro da própria, é, própria trait, passando
+aqui, né, um texto e depois concatenando com a, o outro método que é implementado mais
+abaixo aqui, nessa implementação onde a gente já fez apenas o SummarizeAutor e fez essa
+formatação pra ele. E aqui dentro, então, a gente chama, é, o, a função de Summarize e ela
+mesmo já vai fazer a concatenação com o método ali do SummarizeAutor. Porque essa, então, é uma
+implementação padrão que a gente fez ali dentro da própria trait. E aí, a gente executa aqui o nosso sistema. E a gente vê aqui, então, a concatenação acontecendo. Leia mais de e o arroba Carlos, que é aqui do, do, do, do trait que a gente implementou, que não foi a trait padrão. Então, beleza, pessoal. Essa daí foi uma aula onde a gente viu sobre implementação padrão dentro de um método aqui da trait. Beleza? Valeu, pessoal.
+Então, na próxima aula a gente continua falando mais aí sobre traits como parâmetros. Passando as traits ali como os parâmetros. Valeu? Muito obrigado, pessoal, pela audiência e tamo junto e até mais. Quem gostou, se inscreve no canal, curte esse vídeo, deixa o seu comentário aí de alguma melhoria ou coisa do tipo e que eu vou estar melhorando sempre. Valeu, pessoal. Muito obrigado por tudo aí e tamo junto.

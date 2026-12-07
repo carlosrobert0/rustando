@@ -39,6 +39,7 @@ Anotar no dia 7 (D+7) e no dia 28 (D+28) depois de publicar. No Studio: abrir o 
 | #11 Parte 1 | 15/10/26 | | | | | | | |
 | #11 Parte 2 | 15/10/26 | | | | | | | |
 | Projeto #1 | | | | | | | | |
+| MCP Server em Rust ([BCGqlaUsEd4](https://youtu.be/BCGqlaUsEd4)) | 09/11/26 | | | | | | | |
 
 **Onde achar no Studio**
 - **CTR:** Análises do vídeo → Alcance → "Taxa de cliques de impressões".

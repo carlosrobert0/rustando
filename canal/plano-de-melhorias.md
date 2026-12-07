@@ -28,6 +28,11 @@
 - [x] **Roteiros dos próximos 6 vídeos**, com código e erros conferidos: #11 Parte 3 (traits), #11 Parte 4
       (lifetimes), #12 Partes 1 e 2 (testes), Projeto #2 minigrep (2 partes) → [calendário](../roteiros/README.md)
 
+- [x] **Estratégia de formato documentada** (curso em ordem + série de níveis, revisão em 19/11) e resposta sobre
+      blog/SEO → [estrategia.md](estrategia.md)
+- [x] **Identidade visual analisada**: banner novo pronto (nome cortado no celular corrigido), conceito de avatar,
+      padrão de thumbnail, briefing do mascote oficial e descrição do canal → [identidade-visual.md](identidade-visual.md)
+
 ## 🔜 Esta semana
 
 - [ ] **Arrumar a playlist**: #5 p1 antes do p2, incluir o #8, trocar `[2025]` por `[2026]`.
@@ -40,6 +45,9 @@
 - [ ] **Colar os capítulos** de [melhorias-por-video.md](melhorias-por-video.md) (13 vídeos; no #7, #11 e macOS eles substituem os atuais). — você
 - [ ] **Medir o CTR atual** (Studio → Análises → Conteúdo → Taxa de cliques de impressões, últimos 90 dias)
       e anotar em [metricas.md](metricas.md). — você
+
+- [ ] **Trocar o banner** pelo [novo](identidade/banner_proposta.png) e a **descrição do canal** pela de
+      [identidade-visual.md](identidade-visual.md). *Por quê:* no celular (46% das views) o nome aparece como "…TANDO". — você
 
 ## 📅 Próximas 4 semanas
 
@@ -66,7 +74,19 @@
       *Por quê:* os 9 Shorts postados em 40 minutos em 30/03 tiveram de 0 a 10 views cada. Shorts dão
       1 inscrito a cada mil views; vídeos longos dão 18.
 
+- [ ] **Mascote oficial** (poses com fundo transparente, sem texto) → avatar novo e thumbgen com o mascote de óculos.
+- [ ] **Página do canal**: trailer, seções, palavras-chave, marca d'água ([identidade-visual.md](identidade-visual.md#página-do-canal-studio--personalização)).
+- [ ] **19/11: decidir o ritmo da série de níveis** com o teste projeto × aula ([estrategia.md](estrategia.md)).
+
 ## 🧊 Ideias pra depois
+
+- [x] **Site do curso** criado em `~/Documents/rustando-site` (Next 16): 16 aulas em texto, 12 erros do compilador,
+  Projeto #1, `llms.txt`, sitemap com vídeos e dados estruturados. **No ar desde 15/10/2026: https://rustando.vercel.app**
+- [x] **Google Search Console** verificado (tag HTML no site) e `sitemap.xml` enviado em 15/10/2026.
+- [ ] **Bing Webmaster Tools**: entrar em bing.com/webmasters e usar "Importar do Google Search Console". *Por quê:* o índice
+      do Bing alimenta a busca do ChatGPT e o Copilot, e isso conta pra GEO. — você
+- [ ] **Link da aula em texto em cada descrição de vídeo** (`📖 Aula em texto: https://rustando.vercel.app/curso/<slug>`),
+      nos vídeos novos e, aos poucos, nos antigos. *Por quê:* o YouTube manda gente pro site e o site manda pro vídeo. — você ou Claude
 
 - Vídeo de entrada atualizado: "Curso de Rust 2026 para iniciantes: do zero ao primeiro projeto"
   (o "Começando com Rust" de 2025 carrega o canal sozinho e já tem mais de um ano).

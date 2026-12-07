@@ -1,0 +1,224 @@
+1
+00:00:00,000 --> 00:00:07,560
+ Fala desenvolvedor, tudo certo? Nessa aula aqui a gente vai ver como que funciona a implementação
+
+2
+00:00:07,560 --> 00:00:13,400
+ padrão dentro das trades. Dentro das trades a gente tem ali uma forma de fazer implementação
+
+3
+00:00:13,400 --> 00:00:19,720
+ padrão e essa implementação padrão ela pode chamar outros métodos da trade que não tem
+
+4
+00:00:19,720 --> 00:00:26,180
+ implementação padrão. É uma forma que a gente tem de fazer, escrever mais códigos, só que um
+
+5
+00:00:26,180 --> 00:00:33,260
+ comportamento mais de herança para os outros métodos também. E é exatamente isso que a
+
+6
+00:00:33,260 --> 00:00:39,240
+ trade chamada iterator faz. É uma trade que o Rush já disponibiliza para a gente, que ela
+
+7
+00:00:39,240 --> 00:00:45,020
+ faz esse esquema de iteração, um esquema de herança para a gente conseguir fazer a implementação
+
+8
+00:00:45,020 --> 00:00:50,920
+ padrão dentro de um método da trade e essa implementação padrão chamar outros métodos
+
+9
+00:00:50,920 --> 00:00:58,000
+ de um método da trade. Dessa forma reduzindo ali o código e tudo mais. Beleza? Então pessoal, nessa
+
+10
+00:00:58,000 --> 00:01:03,980
+ forma aqui eu vou estar voltando aqui no Ctrl+Z de tudo que eu já fiz. Vou dar um Ctrl+Z rapidinho
+
+11
+00:01:03,980 --> 00:01:09,460
+ aqui para a gente ir vendo. E dessa aula aqui eu só vou fazer dessa forma, mas depois eu vou fazer uma aula
+
+12
+00:01:09,460 --> 00:01:17,600
+ também de novo, se vocês quiserem, já escrevendo tudo novamente. É tranquilo. Mas aqui pessoal, então vamos
+
+13
+00:01:17,600 --> 00:01:23,460
+ explicando aqui a nossa aula, explicando como que funciona a implementação padrão de um
+
+14
+00:01:23,460 --> 00:01:31,460
+ trade aqui dentro do Rust. Beleza? De início a gente vê que a gente tem, então, o nosso
+
+15
+00:01:31,460 --> 00:01:38,480
+ trade chamado Summary. Esse trade chamado Summary, dentro dele a gente tem um método. Esse método, ele não tem
+
+16
+00:01:38,480 --> 00:01:44,340
+ implementação. Esse método, ele tem apenas tipagem. Ele tipa para a gente que esse método, ele vai receber um
+
+17
+00:01:44,340 --> 00:01:53,140
+ parâmetro que é um self, ou seja, a estrutura que foi implementar esse trade e ele vai retornar um string. Aqui dentro não tem
+
+18
+00:01:53,140 --> 00:02:00,000
+ nenhuma implementação. Para a gente implementar, a gente tem que fazer, é, abrir as chaves e dentro do corpo ali da
+
+19
+00:02:00,000 --> 00:02:07,000
+ função, a gente faz a implementação. Beleza? Então, ó, vamos tá iniciando aqui. Eu vou criar um novo método chamado
+
+20
+00:02:07,000 --> 00:02:17,000
+ SummaryAuthor. Esse método, ele também vai receber um parâmetro self, que vai ser a estrutura que vai chamar ele e vai tá retornando uma
+
+21
+00:02:17,000 --> 00:02:30,860
+ string. Certo? Beleza? Agora, eu vou tá transformando esse método Summary em um método, é, com implementação padrão. Essa implementação padrão, o, é, é, a
+
+22
+00:02:30,860 --> 00:02:36,860
+ struct que chamar esse método, ele já vai ter essa implementação que a gente vai acabar de fazer agora. Então, aqui dentro da
+
+23
+00:02:36,860 --> 00:02:45,700
+ implementação do método, pra gente implementar, a gente precisa, então, abrir as chaves e dentro das chaves, a gente escreve o que a gente quer.
+
+24
+00:02:45,700 --> 00:02:54,500
+ É, dessa forma, eu vou tá apenas fazendo uma formatação de texto e vou tá, é, chamando a nossa, o nosso método
+
+25
+00:02:54,500 --> 00:03:04,620
+ SummaryAuthor, dentro dessa, é, formatação de texto. Então, aqui dentro, eu tenho aqui, né, ó, leia mais de, e dentro do, do
+
+26
+00:03:04,620 --> 00:03:12,960
+ nossa chaves, dentro aqui do format, é onde a gente vai referenciar o que que a gente quer passar aqui dentro. Nesse caso, vai ser o
+
+27
+00:03:12,960 --> 00:03:18,760
+ nosso método SummaryAuthor. E perceba que aqui dentro, a gente acabou de criar, então, uma
+
+28
+00:03:18,760 --> 00:03:24,820
+ implementação de um método, uma implementação padrão de um método, de uma
+
+29
+00:03:24,820 --> 00:03:31,800
+ trait, e, e dentro dessa implementação padrão, a gente referenciou outro método, que
+
+30
+00:03:31,800 --> 00:03:40,600
+ também é dessa trait, e esse método, ele não é, ele não tem uma implementação aqui dentro dele. A
+
+31
+00:03:40,600 --> 00:03:49,520
+ implementação dele tá em outro lugar. Então, a gente vai continuando aqui. É, agora eu vou tá removendo, né, a
+
+32
+00:03:49,520 --> 00:03:55,320
+ struct que não precisa, e vou tá deixando só essa de SummaryPost. E aí, dentro dessa struct
+
+33
+00:03:55,320 --> 00:04:02,580
+ aqui, de SocialPost, eu vou tá fazendo a implementação do método SummaryAuthor, que é o que não tem
+
+34
+00:04:02,580 --> 00:04:08,300
+ implementação ainda. A implementação padrão é pro método Summary, onde ele faz a
+
+35
+00:04:08,300 --> 00:04:16,060
+ formatação do texto e referencia o método, é, que está aqui abstrato, sem
+
+36
+00:04:16,060 --> 00:04:22,600
+ implementação. Dentro aqui, então, é, dessa implementação, a gente vai fazer a
+
+37
+00:04:22,600 --> 00:04:27,020
+ implementação do SummaryAuthor. E a gente vai fazer um format normal, passando um
+
+38
+00:04:27,020 --> 00:04:34,220
+ arroba e o valor aqui do, do username, certo? E então, é, tudo aqui, né, agora, dessa
+
+39
+00:04:34,220 --> 00:04:39,760
+ struct, é, o próprio Summary, ele, ele já vem, é, meio que de graça pra essa
+
+40
+00:04:39,760 --> 00:04:44,280
+ struct aqui. A gente não precisa fazer a implementação, porque a implementação
+
+41
+00:04:44,280 --> 00:04:50,260
+ padrão, a gente já fez dentro da própria trait. Agora, continuando aqui, é, eu vou tá
+
+42
+00:04:50,260 --> 00:04:56,000
+ criando uma função main, só pra gente ver a execução desse, é, dessa
+
+43
+00:04:56,000 --> 00:05:00,120
+ funcionalidade, desse método, pra vocês verem retornando na tela. Então, aqui, eu vou
+
+44
+00:05:00,120 --> 00:05:04,280
+ tá criando uma variável chamada SocialPost e vou tá implementando a nossa
+
+45
+00:05:04,280 --> 00:05:08,660
+ struct de SocialPost. Pra essa struct, eu vou passar os valores aqui de username,
+
+46
+00:05:09,060 --> 00:05:16,300
+ Carlos, content e os valores de reply e post. E agora, dentro dessa struct, eu
+
+47
+00:05:16,300 --> 00:05:22,840
+ consigo estar, é, acessando, então, os métodos daquela trait. A gente, então, tem o
+
+48
+00:05:22,840 --> 00:05:27,380
+ comportamento daquela trait. E daquela trait, eu vou estar retornando aqui pra gente, a
+
+49
+00:05:27,380 --> 00:05:33,740
+ função chamada Summarize. Essa função Summarize, a gente vai ver, é, a concatenação
+
+50
+00:05:33,740 --> 00:05:39,320
+ dela acontecendo. A implementação padrão dentro da própria, é, própria trait, passando
+
+51
+00:05:39,320 --> 00:05:46,560
+ aqui, né, um texto e depois concatenando com a, o outro método que é implementado mais
+
+52
+00:05:46,560 --> 00:05:52,540
+ abaixo aqui, nessa implementação onde a gente já fez apenas o SummarizeAutor e fez essa
+
+53
+00:05:52,540 --> 00:05:59,100
+ formatação pra ele. E aqui dentro, então, a gente chama, é, o, a função de Summarize e ela
+
+54
+00:05:59,100 --> 00:06:08,020
+ mesmo já vai fazer a concatenação com o método ali do SummarizeAutor. Porque essa, então, é uma
+
+55
+00:06:08,020 --> 00:06:38,000
+ implementação padrão que a gente fez ali dentro da própria trait. E aí, a gente executa aqui o nosso sistema. E a gente vê aqui, então, a concatenação acontecendo. Leia mais de e o arroba Carlos, que é aqui do, do, do, do trait que a gente implementou, que não foi a trait padrão. Então, beleza, pessoal. Essa daí foi uma aula onde a gente viu sobre implementação padrão dentro de um método aqui da trait. Beleza? Valeu, pessoal.
+
+56
+00:06:38,000 --> 00:06:58,760
+ Então, na próxima aula a gente continua falando mais aí sobre traits como parâmetros. Passando as traits ali como os parâmetros. Valeu? Muito obrigado, pessoal, pela audiência e tamo junto e até mais. Quem gostou, se inscreve no canal, curte esse vídeo, deixa o seu comentário aí de alguma melhoria ou coisa do tipo e que eu vou estar melhorando sempre. Valeu, pessoal. Muito obrigado por tudo aí e tamo junto.
+

@@ -1,0 +1,21 @@
+{
+  "id": "llm-proxima-palavra",
+  "formato": "9x16",
+  "titulo": "Como o LLM escolhe a próxima palavra? (softmax e temperatura em Rust)",
+  "descricao": "O LLM não escolhe a próxima palavra: ele sorteia. A softmax transforma as notas do modelo em probabilidades, e a temperatura decide o quanto ele arrisca. Em Rust, isso cabe em poucas linhas.\n\nAs notas do exemplo são ilustrativas.\n\n#rust #ia #llm",
+  "tags": ["rust", "ia", "llm", "softmax", "temperatura", "inteligência artificial", "rust em português"],
+  "cenas": [
+    { "tela": { "tipo": "capa", "kicker": "IA EM RUST", "titulo": "Como o LLM\nescolhe a", "destaque": "próxima palavra?" },
+      "falas": ["Como um LLM escolhe a próxima palavra?", "Ele não escolhe. Ele sorteia."] },
+    { "tela": { "tipo": "barras", "titulo": "\"A LINGUAGEM MAIS SEGURA É…\"", "rotulos": ["Rust", "Python", "Go", "C"], "valores": [0.629, 0.209, 0.085, 0.077], "formatoValor": "pct", "legenda": "temperatura = 1.0 (notas de exemplo)" },
+      "falas": ["Pra cada palavra possível, o modelo calcula uma nota.", "A função softmax transforma essas notas em probabilidades, e aí o modelo sorteia."] },
+    { "tela": { "tipo": "codigo", "arquivo": "softmax.rs", "codigo": "fn softmax(\n    notas: &[f32],\n    temperatura: f32,\n) -> Vec<f32> {\n    let exps: Vec<f32> = notas\n        .iter()\n        .map(|n| (n / temperatura).exp())\n        .collect();\n    let soma: f32 = exps.iter().sum();\n    exps.iter().map(|e| e / soma).collect()\n}" },
+      "falas": ["Em Rust, isso cabe em poucas linhas.", "Divide cada nota pela temperatura e tira a exponencial.", "Depois divide tudo pela soma, pra dar cem por cento."],
+      "passos": [{ "destacar": [1, 2, 3, 4] }, { "destacar": [5, 6, 7, 8] }, { "destacar": [9, 10] }] },
+    { "tela": { "tipo": "barras", "titulo": "\"A LINGUAGEM MAIS SEGURA É…\"", "rotulos": ["Rust", "Python", "Go", "C"], "valores": [0.973, 0.025, 0.001, 0.001], "formatoValor": "pct", "legenda": "temperatura = 0.3" },
+      "falas": ["Com temperatura baixa, a maior nota quase sempre ganha.", "Com temperatura alta, as outras palavras ganham chance. O texto fica mais criativo, ou mais doido."],
+      "passos": [{}, { "valores": [0.436, 0.251, 0.16, 0.152], "legenda": "temperatura = 2.0" }] },
+    { "tela": { "tipo": "capa", "kicker": "RUSTANDO", "titulo": "IA do zero", "destaque": "em Rust" },
+      "falas": ["É assim que o chatbot decide o que dizer.", "Segue o Rustando pra ver IA implementada do zero, em Rust."] }
+  ]
+}

@@ -1,0 +1,884 @@
+1
+00:00:00,000 --> 00:00:11,380
+ A gente aqui então criou um MCP Server em Rust, funcionando com duas tools ali, conversando com o MCP Client, que seria o Cloud aqui.
+
+2
+00:00:11,520 --> 00:00:19,420
+ A gente viu a gente fazendo a chamada e o nosso MCP criado em Rust, respondendo ali com as duas tools que a gente criou.
+
+3
+00:00:19,420 --> 00:00:22,300
+ Então, falando aqui para vocês o que é o MCP.
+
+4
+00:00:22,680 --> 00:00:35,660
+ O MCP é o Model Context Protocolo. Ele é um protocolo padrão para ele dar as ferramentas ali para o LLM estar trabalhando com o que você pedir.
+
+5
+00:00:35,660 --> 00:00:45,840
+ O Cloud não sabe questão de clima, mas você pode chamar uma tool, que em português significa ferramenta, que ela sabe disso.
+
+6
+00:00:45,900 --> 00:00:52,660
+ Essa tool vai ter uma habilidade ali que vai saber resolver o que você está querendo.
+
+7
+00:00:52,680 --> 00:00:59,920
+ Por exemplo, e aí quem fala com a gente é a questão do host. Por exemplo, aqui a gente vai ver o Cloud Desktop.
+
+8
+00:01:01,220 --> 00:01:09,980
+ Então, guarda isso. A gente aqui vai fazer esse transporte entre os dados utilizando o STD-IO, que é de forma local.
+
+9
+00:01:10,560 --> 00:01:17,300
+ Então, a gente vai ter o STD-IN, que é para a entrada dos dados, e o STD-OUT, que é para a saída dos dados.
+
+10
+00:01:18,900 --> 00:01:33,540
+ É isso. Os pré-requisitos que a gente precisa para estar criando esse servidor MCP em Rust é o Rust 1.70, ou uma versão mais recente, e o cargo ali, que é o gerenciador de pacotes do Rust.
+
+11
+00:01:34,260 --> 00:01:39,040
+ E também saber um pouco ali como funciona a estrutura de Async Await.
+
+12
+00:01:39,660 --> 00:01:52,120
+ Estrutura de Async Await nada mais é do que você ter uma execução de um código, só que de uma forma assíncrona, onde você vai estar aguardando aquela resposta ali daquela chamada.
+
+13
+00:01:52,400 --> 00:01:59,200
+ De uma forma assíncrona, onde outras coisas podem estar acontecendo no seu sistema ao mesmo tempo.
+
+14
+00:01:59,480 --> 00:02:00,040
+ Beleza?
+
+15
+00:02:00,520 --> 00:02:06,360
+ Então, se você ainda não viu nada sobre Async, a gente vai desenvolver aqui um curso somente sobre isso.
+
+16
+00:02:07,560 --> 00:02:08,220
+ Então, beleza.
+
+17
+00:02:08,440 --> 00:02:18,420
+ Aqui, você tendo essas versões e esses pacotes que eu falei, a gente já consegue fazer a criação do nosso servidor.
+
+18
+00:02:18,420 --> 00:02:25,260
+ A gente vai começar aqui criando ele através do cargo new, o Ether, que vai ser o nome da aplicação em si.
+
+19
+00:02:26,260 --> 00:02:32,600
+ E depois a gente vai entrar na pasta através do CD e o nome da aplicação, que é o Ether.
+
+20
+00:02:33,180 --> 00:02:33,660
+ Beleza?
+
+21
+00:02:34,420 --> 00:02:35,300
+ Então, fechou.
+
+22
+00:02:35,600 --> 00:02:42,980
+ A API que a gente vai estar utilizando aqui nesse vídeo é a API do National Weather Service, que é um serviço de clima dos Estados Unidos.
+
+23
+00:02:42,980 --> 00:02:46,160
+ Ela é grátis e não precisa de uma chave para você estar conectando.
+
+24
+00:02:46,560 --> 00:02:49,020
+ Só que ela só cobre os locais dos Estados Unidos.
+
+25
+00:02:49,400 --> 00:02:56,460
+ Então, os testes que a gente vai estar fazendo aqui, com a chamada de clima, essas coisas assim, vão ser com cidades americanas ali.
+
+26
+00:02:57,360 --> 00:02:57,700
+ Beleza?
+
+27
+00:02:58,860 --> 00:02:59,640
+ Beleza, pessoal.
+
+28
+00:02:59,760 --> 00:03:05,840
+ Aqui, a gente vai ter, então, nesse arquivo cargo.tom, onde ficam as dependências do nosso projeto.
+
+29
+00:03:06,200 --> 00:03:08,380
+ A gente vai ter aqui os nossos crates.
+
+30
+00:03:08,940 --> 00:03:17,140
+ Os nossos crates, a gente tem esse crate chamado RMCP, que é o SDK oficial do MCP para o Rust.
+
+31
+00:03:17,860 --> 00:03:28,460
+ As Features, elas ligam o server, os macros e o transporte ST da IO, que eu estava comentando que é a forma de transportar os dados de forma local.
+
+32
+00:03:29,340 --> 00:03:35,060
+ Aqui no Rust é assim, você tem o nome da dependência e aí você tem as Features.
+
+33
+00:03:35,760 --> 00:03:39,840
+ E aí você pode utilizar as Features que você quer daquela dependência ali.
+
+34
+00:03:41,200 --> 00:03:52,340
+ Aqui a gente também tem o nosso crate chamado Tokyo, que é o crate que consegue lidar com a execução assíncrona.
+
+35
+00:03:52,520 --> 00:03:53,340
+ A gente vai estar vendo.
+
+36
+00:03:54,120 --> 00:04:00,320
+ A gente tem também o request, que ele faz chamadas HTTP, ele faz as chamadas HTTP.
+
+37
+00:04:01,060 --> 00:04:08,840
+ A gente tem o SERD e o SERD JSON, que transformam o JSON em uma struct, que a gente vai também estar vendo.
+
+38
+00:04:09,200 --> 00:04:13,380
+ A gente tem o nRow, que ele simplifica para a gente o tratamento de erro.
+
+39
+00:04:13,780 --> 00:04:19,880
+ E o tracing, que é para a questão de log, e a gente vai explicar porque o log aqui é um assunto mais sério.
+
+40
+00:04:22,520 --> 00:04:26,140
+ Aqui sobre um erro que costuma quebrar o servidor.
+
+41
+00:04:27,580 --> 00:04:34,100
+ Lembra que eu falei sobre o STD-IN e STD-OUT, que é a forma do transporte de dados aqui, local?
+
+42
+00:04:34,360 --> 00:04:41,340
+ Se você manda um println em qualquer lugar aqui do seu código, esse texto vai acabar parando no meio desse JSON.
+
+43
+00:04:41,720 --> 00:04:52,340
+ E aí o cloud, ou o host, ou o client, que é um servidor MCP client, que for ler, ele não vai conseguir ler mais a resposta.
+
+44
+00:04:52,740 --> 00:04:54,700
+ Porque o SERD, ele vai ter parado.
+
+45
+00:04:54,880 --> 00:05:00,320
+ Porque esse valor que a gente inseriu no println, ele vai ter parado lá no nosso JSON.
+
+46
+00:05:01,040 --> 00:05:03,940
+ E por conta disso, o SERD, ele só para mesmo.
+
+47
+00:05:04,340 --> 00:05:12,200
+ Então, uma regra que a gente utiliza no SERV, utilizando o STD-IO, é nunca utilizar o println, nem o print.
+
+48
+00:05:12,600 --> 00:05:18,940
+ A gente sempre utiliza o e-println, que ele escreve no STD-ER.
+
+49
+00:05:19,500 --> 00:05:25,620
+ Que é uma outra estrutura de dados ali, onde a gente vai estar guardando isso.
+
+50
+00:05:26,180 --> 00:05:34,440
+ E não vai danificar ou modificar o nosso JSON que a gente está transportando nessas estruturas de STD-IO e STD-OUT.
+
+51
+00:05:35,300 --> 00:05:39,820
+ Agora a gente vai estar falando aqui sobre também importes e constantes.
+
+52
+00:05:40,200 --> 00:05:43,500
+ Aqui na nossa aplicação, a gente vai ter os importes.
+
+53
+00:05:43,600 --> 00:05:45,900
+ Os importes, ele começa sempre com o use.
+
+54
+00:05:46,140 --> 00:05:55,580
+ Do CrateRmCP, a gente vai trazer ali o CrateServerHandle, que ele vai definir o que o nosso server é ali, o que ele vai lidar.
+
+55
+00:05:56,120 --> 00:06:02,400
+ O ServerExit, que dá o método server ali, e aos macros Tool.
+
+56
+00:06:04,180 --> 00:06:09,140
+ ToolRouter e ToolHandle também, a gente está lidando ali com as nossas tools.
+
+57
+00:06:09,780 --> 00:06:15,280
+ O Schemas, que ele vai gerar o JSON Schema ali, dos parâmetros que a gente precisa.
+
+58
+00:06:15,280 --> 00:06:20,800
+ Que é como o Cloud, ele descobre quais argumentos a Tool aceita, e a gente vai ver isso também.
+
+59
+00:06:21,260 --> 00:06:23,740
+ E a gente também tem as duas constantes ali.
+
+60
+00:06:23,840 --> 00:06:28,760
+ Uma constante que define a URL base da API, e uma outra constante que define o nosso agente.
+
+61
+00:06:29,100 --> 00:06:29,400
+ Beleza?
+
+62
+00:06:29,660 --> 00:06:36,400
+ A API do National Aid Service exige esse header ali, senão ela rejeita.
+
+63
+00:06:36,760 --> 00:06:48,560
+ Aqui então, né pessoal, a gente vai ter agora as nossas data structs, que essas data structs, nada mais são do que definição de estruturas dos dados que a API vai retornar pra gente.
+
+64
+00:06:48,760 --> 00:06:54,340
+ Ou seja, a gente está definindo a estrutura do formato dos dados que a API vai retornar pra gente.
+
+65
+00:06:54,700 --> 00:06:55,060
+ Beleza?
+
+66
+00:06:55,520 --> 00:07:02,480
+ Aqui, a gente tem essas structs, que elas transformam o JSON da API em tipos ali do Rust.
+
+67
+00:07:03,040 --> 00:07:10,180
+ Tudo com esse Derive, Deseralize, ele tem ali três pontos importantes também.
+
+68
+00:07:10,360 --> 00:07:17,400
+ Primeiro a gente só declara os campos que interessam, e aí depois o SERD ignora o resto do JSON.
+
+69
+00:07:18,540 --> 00:07:25,480
+ Segundo, a API ela manda o Area Desk em Camel Case, e em Rust a gente usa o Snack Case.
+
+70
+00:07:26,900 --> 00:07:27,500
+ Feito?
+
+71
+00:07:27,980 --> 00:07:33,300
+ O SERD Rename, Area Desk ali, faz essa ponte pra gente renomear esse parâmetro.
+
+72
+00:07:33,680 --> 00:07:42,140
+ Terceiro, nos alertas aqui, quase tudo é um Option String, porque a API nem sempre vai mandar todos os campos.
+
+73
+00:07:42,380 --> 00:07:43,500
+ Então ela é opcional.
+
+74
+00:07:44,080 --> 00:07:53,360
+ Isso, o sistema de tipos, isso é a questão do sistema de tipos protegendo a gente de um NULL inesperado ali dentro do nosso código.
+
+75
+00:07:53,360 --> 00:08:01,640
+ Aqui a gente tem os nossos dois, então, né, Request Types, que é o que o Cloud manda ali pra aquela Tool.
+
+76
+00:08:02,200 --> 00:08:08,300
+ Ou por exemplo, então a Tool ela tem uns parâmetros, e esse Request Type é os tipos desses parâmetros
+
+77
+00:08:08,300 --> 00:08:14,300
+ que o Cloud vai mandar ali, o cliente vai mandar nos inputs na hora que for chamar a Tool.
+
+78
+00:08:15,820 --> 00:08:22,700
+ Então, essas outras duas Structs aqui, elas são diferentes, elas não são da resposta da API, igual eu falei.
+
+79
+00:08:23,060 --> 00:08:31,120
+ Elas são os argumentos que o Cloud ou qualquer outro Client MCP envia pra nossa Tool do nosso servidor MCP que a gente tá construindo.
+
+80
+00:08:31,360 --> 00:08:39,740
+ Repare, no JSON Schema, é dele que o RMCP, ele consegue gerar a descrição ali dos parâmetros.
+
+81
+00:08:40,120 --> 00:08:49,420
+ Agora aqui na nossa aplicação a gente vai ter também algumas Help Functions, que são funções que a gente simplesmente isolou e são funções úteis.
+
+82
+00:08:49,500 --> 00:08:59,040
+ Aqui, a gente tem uma primeira função, que é uma função genérica, chamada MakeDWS Underline Request, e ela devolve as duas chamadas ali da API.
+
+83
+00:08:59,180 --> 00:09:09,240
+ O T é o parâmetro genérico, com um bound ali, né, com uma tipagem do Deserialize Owned, que significa que ele devolve qualquer tipo
+
+84
+00:09:09,240 --> 00:09:15,080
+ que o SERD, que é quem serializa ali os nossos dados, consegue montar a partir do JSON.
+
+85
+00:09:15,680 --> 00:09:20,420
+ Quem chama, decide o tipo ali que ele vai tá utilizando.
+
+86
+00:09:20,740 --> 00:09:28,940
+ Então a gente monta ali a questão do cliente, né, colocando o User Agent, que é o header que ele precisa, a API que a gente utiliza,
+
+87
+00:09:29,300 --> 00:09:32,760
+ e o Accept, que é o formato que ele vai tá aceitando também.
+
+88
+00:09:33,100 --> 00:09:40,880
+ Mandamos, e o erro for status, ele transforma um status 400 ou 500 em um erro de verdade ali tratado pra nossa aplicação.
+
+89
+00:09:41,860 --> 00:09:51,320
+ Esse interrogação, ele propaga tudo ali pro nosso any row result, que é o enum de result da nossa tratativa do erro.
+
+90
+00:09:51,720 --> 00:09:58,040
+ Aqui também, as outras duas funções que a gente utiliza, elas simplesmente formatam o texto.
+
+91
+00:09:58,040 --> 00:10:12,940
+ O LLM, ele lê o texto, né, então a gente devolve uma string legível, destaque ali pro asDefet, que ele converte o enum do option em option string, sem clonar ele.
+
+92
+00:10:13,440 --> 00:10:22,040
+ E aí, essa outra função chamada umRaprior, ela consegue entregar o valor padrão quando o campo vier vazio ali.
+
+93
+00:10:22,040 --> 00:10:26,900
+ Então, agora aqui, pessoal, é o coração do projeto.
+
+94
+00:10:27,260 --> 00:10:36,860
+ A struct, o header, ela guarda ali um ToolHouter, que é a tabela que liga o nome de cada Tool à função que ela vai tá,
+
+95
+00:10:37,420 --> 00:10:40,780
+ a função que executa a Tool em si.
+
+96
+00:10:41,020 --> 00:10:45,300
+ Agora, continuando aqui, a gente tem a nossa implementação, né, da nossa struct,
+
+97
+00:10:45,300 --> 00:10:50,880
+ e a gente utiliza aqui o atributo ToolHouter, em cima da nossa implementação.
+
+98
+00:10:51,200 --> 00:10:53,040
+ É ele que faz a nossa mágica ali, né.
+
+99
+00:10:53,260 --> 00:11:02,560
+ Ele procura todo o método marcado como Tool e gera a função ali ToolHouter, com o roteamento pronto já.
+
+100
+00:11:03,020 --> 00:11:12,660
+ A gente só chama ela dentro do new, que a gente cria, que é o método aqui do nosso struct de header, beleza?
+
+101
+00:11:13,080 --> 00:11:16,940
+ Agora aqui, ó, a gente vai ter a nossa Tool, que vai ser uma função assíncrona.
+
+102
+00:11:17,280 --> 00:11:24,420
+ Essa Tool tem o atributo Tool, que marca o método ali, e a Descript, que é o texto que o Cloud lê,
+
+103
+00:11:24,760 --> 00:11:27,300
+ pra decidir quando usar aquela Tool ali.
+
+104
+00:11:29,040 --> 00:11:32,160
+ Escreva isso pensando no LLM, né, no LLM ali.
+
+105
+00:11:32,480 --> 00:11:35,580
+ Claro, bem claro, deixa bem claro e específico pra ele.
+
+106
+00:11:35,900 --> 00:11:42,840
+ Nos parâmetros, o parâmetros com o Destructing, ele já entrega a questão do nosso state pronto.
+
+107
+00:11:43,260 --> 00:11:47,300
+ A gente só precisa montar o URL com o estado, né, em maiúsculos ali,
+
+108
+00:11:47,640 --> 00:11:53,040
+ porque a API, ela quer esse TX, né, em maiúsculo e não TX em minúsculo.
+
+109
+00:11:54,580 --> 00:11:57,720
+ Depois a gente tem um match no resultado em si.
+
+110
+00:11:58,040 --> 00:12:01,960
+ Se não tem alerta, a gente retorna uma mensagem ali, amigável.
+
+111
+00:12:02,220 --> 00:12:08,520
+ E se tiver, a gente faz a iteração ali, né, o map, com o format alert, o collect e o join,
+
+112
+00:12:08,940 --> 00:12:12,440
+ com o separator ali também pra tratar esse retorno.
+
+113
+00:12:12,920 --> 00:12:17,500
+ E repara, numa decisão de design, no erro, a gente não devolve o erro em si.
+
+114
+00:12:17,800 --> 00:12:24,520
+ A gente devolve uma mensagem de texto, assim o Cloud lê o problema e ele consegue explicar pro usuário.
+
+115
+00:12:28,040 --> 00:12:33,600
+ Agora a gente tem a nossa segunda tool, que é a tool da previsão.
+
+116
+00:12:34,120 --> 00:12:36,340
+ Aqui são duas chamadas que eu falei.
+
+117
+00:12:37,140 --> 00:12:47,580
+ Primeiro, ela chama o points, com o latitude e o longitude, que devolve a URL da previsão pra aquele ponto em si.
+
+118
+00:12:48,060 --> 00:12:55,260
+ Repara que no let operator else, se ele der um erro, ele retorna cedo a mensagem ali.
+
+119
+00:12:55,800 --> 00:13:02,080
+ E é bem mais limpo do que um match aninhado nessa estrutura.
+
+120
+00:13:02,460 --> 00:13:05,480
+ Segunda, chamamos a URL da previsão.
+
+121
+00:13:06,260 --> 00:13:14,000
+ No final, a gente tem um take ali de 5, que só os próximos 5 períodos vai estar retornando ali.
+
+122
+00:13:14,520 --> 00:13:18,260
+ Mandar a semana inteira só gasta questão de token à toa.
+
+123
+00:13:18,940 --> 00:13:24,980
+ E aí a gente também fecha a questão da nossa implementação dessas tools também.
+
+124
+00:13:26,260 --> 00:13:31,540
+ Logo mais a marcha, a gente tem o nosso server handle e a nossa main em si.
+
+125
+00:13:32,560 --> 00:13:42,400
+ O trait server handle, a gente vai ter dentro dele o get info, que é uma função, que é o server respondendo quando o cliente pergunta.
+
+126
+00:13:42,780 --> 00:13:44,260
+ Por exemplo, o que você sabe fazer?
+
+127
+00:13:44,640 --> 00:13:47,400
+ A gente avisa que tem as tools ali, né, habilitadas.
+
+128
+00:13:47,520 --> 00:13:58,340
+ O tool handle, o atributo tool handle, ele conecta o router nas requisições de tools ali, de tool list e tool call.
+
+129
+00:13:58,780 --> 00:14:03,400
+ E o resto vem ali no nosso default, que a gente já tem.
+
+130
+00:14:04,760 --> 00:14:12,660
+ Logo mais abaixo, a gente tem a nossa função main, que com o atributo ali também, a marcação de token main,
+
+131
+00:14:12,660 --> 00:14:16,680
+ para ter a execução da nossa função assíncrona.
+
+132
+00:14:17,380 --> 00:14:24,260
+ Aqui dentro da nossa main, a gente tem o transporte, que é literalmente um par de stdi e stdout.
+
+133
+00:14:24,800 --> 00:14:30,780
+ Logo mais abaixo, a gente faz a chamada do server e executamos ali com o await.
+
+134
+00:14:31,480 --> 00:14:37,820
+ Ele mantém, né, o await ali vai manter o processo vivo até o cliente fazer a desconexão em si.
+
+135
+00:14:37,820 --> 00:14:43,160
+ E olha que aqui a gente não utilizou nenhum println em nenhum lugar do código.
+
+136
+00:14:43,580 --> 00:14:46,620
+ Era essa armadilha aí que poderia parar o nosso sistema.
+
+137
+00:14:47,360 --> 00:14:54,160
+ E por final em si, a gente faz a compilação da nossa aplicação em modo release,
+
+138
+00:14:54,460 --> 00:14:57,560
+ utilizando o cargo build dash dash release.
+
+139
+00:14:58,260 --> 00:15:03,960
+ O binário, ele fica ali, né, ele gera o binário no target release eder, dentro dessa pasta.
+
+140
+00:15:03,960 --> 00:15:09,260
+ E aqui dentro, nesse caminho, então, dentro dessa pasta, a gente vai encontrar esse arquivo do binário
+
+141
+00:15:09,260 --> 00:15:12,180
+ e a gente vai clicar com o botão direito nele.
+
+142
+00:15:12,640 --> 00:15:18,360
+ E clicando com o botão direito, a gente vai ter as opções ali de copiar o caminho absoluto.
+
+143
+00:15:18,580 --> 00:15:22,140
+ Lembrando que é o caminho absoluto e não o caminho relativo.
+
+144
+00:15:22,400 --> 00:15:34,020
+ Esse caminho absoluto vai ser o caminho do nosso, onde está o binário do nosso MCP server que a gente acabou de criar.
+
+145
+00:15:34,440 --> 00:15:42,680
+ E esse binário é que a gente vai estar integrando lá no nosso cliente MCP, que no caso aqui vai ser o Cloud Desktop.
+
+146
+00:15:43,540 --> 00:15:54,260
+ Pessoal, continuando aqui então, agora que a gente já copiou o caminho absoluto do arquivo binário que foi gerado do nosso servidor MCP,
+
+147
+00:15:54,380 --> 00:16:07,900
+ que a gente desenvolveu em Rust, a gente vai utilizar esse caminho absoluto para estar conectando com o host e com o cliente MCP,
+
+148
+00:16:07,900 --> 00:16:10,980
+ que nesse caso aqui vai ser o Cloud Desktop.
+
+149
+00:16:11,380 --> 00:16:19,180
+ Então, vocês podem estar abrindo o Cloud Desktop de vocês aí e aí vocês veem no perfil de vocês e veem em configurações.
+
+150
+00:16:19,720 --> 00:16:23,900
+ Aqui em configurações, você desce mais abaixo até desenvolvedor.
+
+151
+00:16:25,080 --> 00:16:30,260
+ Aqui na parte de desenvolvedor, a gente pode clicar em editar configuração,
+
+152
+00:16:30,260 --> 00:16:39,120
+ que ele já vai direto para o arquivo que a gente precisa fazer a edição e adicionar o nosso servidor MCP, certo?
+
+153
+00:16:39,420 --> 00:16:47,160
+ Esse arquivo aqui, você clica com o botão direito e abre com o VS Code, ou com o editor de código aí de vocês.
+
+154
+00:16:47,360 --> 00:16:50,680
+ Abriu aqui já, e eu tenho o meu arquivo aqui.
+
+155
+00:16:51,680 --> 00:16:58,260
+ Esse arquivo é um arquivo grande, depende do que você utiliza aí do seu Cloud.
+
+156
+00:16:58,260 --> 00:17:06,520
+ Aqui dentro desse arquivo, a gente vai pegar e vai estar inserindo a parte dos servidores MCP.
+
+157
+00:17:07,180 --> 00:17:10,220
+ Nesse caso, vai ser um servidor local aqui nosso, né?
+
+158
+00:17:10,520 --> 00:17:17,520
+ E por isso a gente vai estar inserindo ele aqui no nosso arquivo cloud.desktop.config.json.
+
+159
+00:17:17,520 --> 00:17:26,580
+ Então, a gente pode vir e pode estar adicionando aqui o atributo MCP Service.
+
+160
+00:17:28,580 --> 00:17:34,160
+ Esse atributo MCP Service, ele nada mais vai ser do que um objeto,
+
+161
+00:17:35,000 --> 00:17:40,500
+ que dentro desse objeto pode ter diversos MCP, diversos servidores MCP,
+
+162
+00:17:40,500 --> 00:17:44,960
+ e o nosso servidor MCP é aquele que a gente nomeou de EAD.
+
+163
+00:17:46,260 --> 00:17:49,520
+ Então, a gente coloca o nome dele aqui, deixa eu aumentar um pouco.
+
+164
+00:17:49,980 --> 00:18:00,020
+ Coloca o nome dele e dentro aqui, a gente vai passar para ele qual é o comando que vai estar executando esse servidor MCP.
+
+165
+00:18:00,240 --> 00:18:04,760
+ No caso, a gente vai passar o caminho absoluto com o arquivo binário.
+
+166
+00:18:05,400 --> 00:18:09,980
+ E quando acontecer esse comando, ele já vai executar direto o nosso servidor MCP.
+
+167
+00:18:10,100 --> 00:18:10,880
+ Maneiro demais, né?
+
+168
+00:18:11,120 --> 00:18:11,440
+ Beleza.
+
+169
+00:18:11,500 --> 00:18:21,720
+ Então, aqui, a gente passa o atributo CMD e dentro aqui, a gente vai passar o path do nosso arquivo binário que foi compilado.
+
+170
+00:18:22,300 --> 00:18:23,720
+ Deixa eu só encontrar ele aqui.
+
+171
+00:18:24,480 --> 00:18:24,960
+ Encontrei.
+
+172
+00:18:25,240 --> 00:18:26,280
+ Esse aqui é o arquivo.
+
+173
+00:18:26,620 --> 00:18:34,100
+ Você vai nesse arquivo aí, em release, em target release, clica com o botão direito e clica em copy path.
+
+174
+00:18:34,320 --> 00:18:37,760
+ Esse copy path, ele vai copiar o caminho absoluto.
+
+175
+00:18:39,020 --> 00:18:42,020
+ Então, aqui dentro, a gente passa qual é esse caminho.
+
+176
+00:18:43,300 --> 00:18:43,780
+ Beleza?
+
+177
+00:18:44,380 --> 00:18:45,380
+ Então, fechou, pessoal.
+
+178
+00:18:45,500 --> 00:18:47,780
+ Agora, a gente pode fechar esse arquivo aqui.
+
+179
+00:18:48,040 --> 00:18:50,380
+ Pode fechar esse arquivo, salva ele.
+
+180
+00:18:50,800 --> 00:18:51,840
+ Pode fechar ele.
+
+181
+00:18:52,980 --> 00:18:54,660
+ Deixa eu fechar aqui também.
+
+182
+00:18:55,140 --> 00:19:00,880
+ E o cloud de vocês, agora vocês fecham ele com o comando que ou se não, clica aqui, ó.
+
+183
+00:19:00,880 --> 00:19:01,860
+ E clica em encerrar.
+
+184
+00:19:02,460 --> 00:19:03,580
+ E sair mesmo.
+
+185
+00:19:03,760 --> 00:19:04,120
+ Isso aí.
+
+186
+00:19:04,120 --> 00:19:12,680
+ Porque a gente precisa que encerra toda a questão do cloud mesmo ali para ele reiniciar.
+
+187
+00:19:13,100 --> 00:19:15,120
+ Então, agora eu vou abrir aqui de novo.
+
+188
+00:19:15,500 --> 00:19:19,320
+ E agora eu vou estar fazendo o teste de uma chamada aqui.
+
+189
+00:19:19,460 --> 00:19:20,840
+ Vou fazer uma chamada aqui.
+
+190
+00:19:21,760 --> 00:19:25,560
+ Testando para ver se ela vai chamar o MCP que a gente criou.
+
+191
+00:19:25,560 --> 00:19:33,460
+ Agora, a gente vai fazer o teste aqui, né, de algumas chamadas para ver o nosso MCP executando.
+
+192
+00:19:34,240 --> 00:19:38,840
+ E também aqui dentro do cloud, você pode vir em configurações, vem em conectos.
+
+193
+00:19:41,020 --> 00:19:44,500
+ Que o nosso MCP já aparece aqui também, tá vendo?
+
+194
+00:19:44,740 --> 00:19:48,780
+ Mostra que é local e ele aparece aqui para a gente também.
+
+195
+00:19:48,780 --> 00:19:54,700
+ Ó, qual a temperatura agora em sacramento.
+
+196
+00:19:57,200 --> 00:20:01,320
+ Vamos ver se ele já vai chamar o nosso MCP ali.
+
+197
+00:20:02,140 --> 00:20:02,720
+ Ó, tá vendo?
+
+198
+00:20:02,820 --> 00:20:04,380
+ Usou o MCP próprio deles.
+
+199
+00:20:04,500 --> 00:20:06,840
+ Fazer a pergunta aqui direto para o cloud mesmo, ó.
+
+200
+00:20:06,840 --> 00:20:14,520
+ Por que não utilizou o render MCP próprio?
+
+201
+00:20:17,760 --> 00:20:19,020
+ Ó, beleza, pessoal.
+
+202
+00:20:19,160 --> 00:20:21,520
+ Agora ele já está usando o nosso MCP ali.
+
+203
+00:20:21,940 --> 00:20:27,300
+ Tá vendo que ele vai usar e a gente pode ver quais as tools que ele usou ali.
+
+204
+00:20:28,300 --> 00:20:31,840
+ Acontece, pessoal, que essa é uma pergunta muito genérica, né?
+
+205
+00:20:32,280 --> 00:20:35,160
+ E ele acabou respondendo de forma própria.
+
+206
+00:20:35,160 --> 00:20:43,340
+ Mas aqui, corrigindo ele aqui, ele já conseguiu identificar para a gente o nosso MCP.
+
+207
+00:20:43,480 --> 00:20:45,480
+ Ele já utilizou aqui o nosso MCP.
+
+208
+00:20:47,140 --> 00:20:51,420
+ E a gente vê aqui, pessoal, qual a tool que ele usou.
+
+209
+00:20:51,600 --> 00:20:54,520
+ Aquele get4cache, né, que é uma das tools.
+
+210
+00:20:54,660 --> 00:20:54,920
+ Tá vendo?
+
+211
+00:20:55,220 --> 00:21:00,700
+ Ele usou a tool ali que a gente criou e usou a tool de alerts ali também.
+
+212
+00:21:01,660 --> 00:21:02,680
+ Então é isso, galera.
+
+213
+00:21:02,680 --> 00:21:14,340
+ A gente aqui, então, né, criou um MCP server em Rust funcionando, né, com duas tools ali, conversando com o MCP client, que seria o cloud aqui.
+
+214
+00:21:14,500 --> 00:21:22,400
+ A gente viu a gente fazendo a chamada e no nosso MCP criado em Rust respondendo ali com as duas tools que a gente criou.
+
+215
+00:21:22,960 --> 00:21:32,780
+ A gente pode trocar a nossa API aqui que a gente utilizou, API de clima, para qualquer outro tipo de funcionalidade, feature ali, sabe?
+
+216
+00:21:33,040 --> 00:21:38,880
+ A gente pode tratar, né, fazer condicionais, ter ali o nosso código da forma que a gente quiser.
+
+217
+00:21:39,120 --> 00:21:49,660
+ E aqui foi utilizando a API de temperatura, né, essas coisas assim, mas pode trocar ali a regra de negócio em si, né, do que a gente quer que lida.
+
+218
+00:21:49,840 --> 00:21:59,880
+ A gente viu, né, que a gente tem desenvolvido aqui um MCP em Rust funcionando com duas tools disponíveis aí para você estar utilizando também, pessoal.
+
+219
+00:22:00,280 --> 00:22:09,880
+ Valeu, muito obrigado, vou deixar esse código aqui disponível também, um repositório deles e toda a documentação também que foi lida para desenvolver esse vídeo.
+
+220
+00:22:10,220 --> 00:22:13,160
+ Valeu, muito obrigado a todos que ficaram até aqui, tamo junto.
+
+221
+00:22:13,720 --> 00:22:15,720
+ Se inscreve no canal, deixa o like.
+

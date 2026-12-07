@@ -1,0 +1,1347 @@
+1
+00:00:00,020 --> 00:00:04,400
+E qual a temperatura em Dallas.
+
+2
+00:00:05,300 --> 00:00:07,120
+Vamos ver. Se ele vai falar.
+
+3
+00:00:07,640 --> 00:00:08,640
+Ele pegou.
+
+4
+00:00:09,520 --> 00:00:12,360
+Utilizou a tool ali. As tools.
+
+5
+00:00:12,540 --> 00:00:14,440
+Agora com o estado do Texas.
+
+6
+00:00:15,000 --> 00:00:17,270
+E nos retornou aqui. Previsão de tempo em
+
+7
+00:00:17,270 --> 00:00:19,860
+Dallas. Vamos então aqui nessa aula, está
+
+8
+00:00:19,860 --> 00:00:22,240
+criando um agente de inteligência
+
+9
+00:00:22,240 --> 00:00:25,550
+artificial em Rust. Eu já estou com o meu
+
+10
+00:00:25,550 --> 00:00:28,480
+projeto criado, mas vocês podem ir aí no
+
+11
+00:00:28,480 --> 00:00:31,610
+terminal e digitar cargo new agente, que
+
+12
+00:00:31,610 --> 00:00:34,220
+vai criar um novo projeto com o nome
+
+13
+00:00:34,220 --> 00:00:36,740
+agente, e depois você vem em cd agente
+
+14
+00:00:36,740 --> 00:00:39,540
+para você estar acessando, e depois você
+
+15
+00:00:39,540 --> 00:00:42,020
+acessa o projeto, eu já estou aqui no
+
+16
+00:00:42,020 --> 00:00:42,780
+projeto,
+
+17
+00:00:43,600 --> 00:00:45,470
+e aqui dentro do projeto a gente vai ter a
+
+18
+00:00:45,440 --> 00:00:48,200
+nossa função main, dentro da função main é
+
+19
+00:00:48,200 --> 00:00:50,320
+onde a gente vai estar a execução do nosso
+
+20
+00:00:50,320 --> 00:00:50,920
+sistema.
+
+21
+00:00:51,610 --> 00:00:53,580
+Aqui dentro eu vou estar fazendo algumas
+
+22
+00:00:53,580 --> 00:00:56,460
+importações, e antes de eu fazer essas
+
+23
+00:00:56,460 --> 00:00:59,830
+importações, vamos aqui no Cargo.toml, que
+
+24
+00:00:59,830 --> 00:01:02,690
+é o arquivo de dependências, a gente vê
+
+25
+00:01:02,690 --> 00:01:05,730
+que tem pouca diferença do projeto da aula
+
+26
+00:01:05,730 --> 00:01:08,090
+passada, do servidor mcp.
+
+27
+00:01:08,690 --> 00:01:11,860
+Algumas coisas que mudam é a questão das
+
+28
+00:01:11,860 --> 00:01:15,680
+features aqui no rmcp, nesse crate, que é
+
+29
+00:01:15,680 --> 00:01:18,230
+as features de client e de transport
+
+30
+00:01:18,230 --> 00:01:20,930
+shield, que é a forma que vai transportar
+
+31
+00:01:20,930 --> 00:01:23,530
+os dados ali entre o mcp e o agente, que o
+
+32
+00:01:23,530 --> 00:01:26,810
+agente ele nada mais é de um client mcp,
+
+33
+00:01:27,310 --> 00:01:28,990
+que ele vai estar chamando o servidor mcp
+
+34
+00:01:28,990 --> 00:01:32,120
+nesse caso. Aqui dentro da main é onde vai
+
+35
+00:01:32,120 --> 00:01:35,060
+estar o nosso programa, aqui dentro eu vou
+
+36
+00:01:35,060 --> 00:01:37,680
+estar fazendo as importações do que vou
+
+37
+00:01:37,680 --> 00:01:40,870
+estar precisando estar utilizando aqui na
+
+38
+00:01:40,870 --> 00:01:44,110
+função. Essas importações são importações
+
+39
+00:01:44,110 --> 00:01:46,800
+dos crates que estão aqui dentro do
+
+40
+00:01:46,800 --> 00:01:49,720
+Cargo.toml, que são as dependências.
+
+41
+00:01:50,180 --> 00:01:52,840
+Beleza, agora eu vou estar definindo as
+
+42
+00:01:52,840 --> 00:01:55,020
+constantes. São três constantes que a
+
+43
+00:01:55,020 --> 00:01:56,990
+gente vai estar precisando definir aqui de
+
+44
+00:01:56,990 --> 00:02:00,030
+início, que é a constante da API URL, que
+
+45
+00:02:00,030 --> 00:02:02,140
+a gente vai chamar API da Anthropic,
+
+46
+00:02:02,920 --> 00:02:04,250
+o model, que a gente vai definir aqui o
+
+47
+00:02:04,230 --> 00:02:06,490
+modelo, que nesse caso eu estou usando o
+
+48
+00:02:06,470 --> 00:02:09,730
+Opus, e o servidor mcp, que nesse caso
+
+49
+00:02:09,730 --> 00:02:12,460
+aqui eu estou definindo qual é o path,
+
+50
+00:02:12,460 --> 00:02:15,300
+qual é o caminho do meu arquivo binário,
+
+51
+00:02:15,820 --> 00:02:17,970
+do meu servidor mcp, que inclusive é o que
+
+52
+00:02:17,970 --> 00:02:20,220
+a gente criou na aula passada.
+
+53
+00:02:20,440 --> 00:02:22,270
+Beleza, logo mais abaixo a gente vai ter
+
+54
+00:02:22,270 --> 00:02:23,840
+então a nossa função main.
+
+55
+00:02:24,200 --> 00:02:26,310
+Dentro dessa função main é onde a gente
+
+56
+00:02:26,310 --> 00:02:29,280
+vai estar definindo o nosso sistema em si.
+
+57
+00:02:29,800 --> 00:02:32,460
+Essa função vai ser uma função assíncrona
+
+58
+00:02:32,460 --> 00:02:37,700
+e ela vai ter o atributo do create.tokio
+
+59
+00:02:37,700 --> 00:02:40,930
+chamado main, que esse atributo vai
+
+60
+00:02:40,930 --> 00:02:43,020
+permitir que a gente tenha essa função
+
+61
+00:02:43,020 --> 00:02:46,390
+assíncrona. Beleza, essa função assíncrona
+
+62
+00:02:46,390 --> 00:02:50,400
+vai retornar um result, gente define dessa
+
+63
+00:02:50,400 --> 00:02:51,700
+forma.
+
+64
+00:02:53,140 --> 00:02:55,050
+Beleza, aí aqui dentro ele vai, deixa eu
+
+65
+00:02:55,050 --> 00:02:57,140
+retornar um ok aqui já.
+
+66
+00:02:58,160 --> 00:03:01,520
+parar o erro. Beleza.
+
+67
+00:03:02,060 --> 00:03:03,620
+Aqui dentro então a gente tem a nossa
+
+68
+00:03:03,620 --> 00:03:06,150
+função main. Aqui dentro da nossa função
+
+69
+00:03:06,150 --> 00:03:08,330
+main eu vou estar começando a definir a
+
+70
+00:03:08,320 --> 00:03:09,260
+chave de API,
+
+71
+00:03:10,180 --> 00:03:15,380
+o inicial, conexão de um http client e
+
+72
+00:03:15,380 --> 00:03:19,440
+definir a conexão, subir o servidor aqui
+
+73
+00:03:19,440 --> 00:03:23,260
+com a conexão com o servidor mcp em si.
+
+74
+00:03:23,270 --> 00:03:25,990
+Aqui dentro então eu vou ter a minha
+
+75
+00:03:25,990 --> 00:03:29,600
+chamada da API, que é essa variável da API
+
+76
+00:03:29,600 --> 00:03:34,310
+aqui. Vou ter a instância do meu http
+
+77
+00:03:34,310 --> 00:03:38,330
+client, através crate chamado reqwest.
+
+78
+00:03:38,870 --> 00:03:42,300
+A gente tem um novo client http e logo
+
+79
+00:03:42,300 --> 00:03:46,050
+mais abaixo aqui a gente tem a criação em
+
+80
+00:03:46,050 --> 00:03:48,010
+si da conexão do mcp,
+
+81
+00:03:48,750 --> 00:03:51,010
+subindo ele em um processo filho que o
+
+82
+00:03:51,010 --> 00:03:53,530
+Tokio permite aqui também.
+
+83
+00:03:54,070 --> 00:03:56,790
+A gente poderia separar esse código para
+
+84
+00:03:56,790 --> 00:03:59,560
+ficar um pouco mais limpo, que seria Tokio
+
+85
+00:03:59,560 --> 00:04:01,210
+Shield Process.
+
+86
+00:04:02,210 --> 00:04:04,270
+Separar essas informações em variáveis
+
+87
+00:04:04,270 --> 00:04:08,440
+separadas, mas por questão de ficar mais
+
+88
+00:04:08,440 --> 00:04:11,480
+isolado. E aí fica melhor até um pouco
+
+89
+00:04:11,480 --> 00:04:14,250
+para lidar do que deixar solto aqui no
+
+90
+00:04:14,250 --> 00:04:17,260
+código. Beleza. E aqui eu também vou estar
+
+91
+00:04:17,260 --> 00:04:19,110
+separando uma variável para o command.
+
+92
+00:04:19,530 --> 00:04:21,670
+E agora aqui dentro eu só passo esse aqui,
+
+93
+00:04:21,670 --> 00:04:23,590
+que dessa forma fica mais limpo.
+
+94
+00:04:24,270 --> 00:04:27,100
+Beleza. Aqui dentro aqui do command, ele
+
+95
+00:04:27,100 --> 00:04:29,870
+nada mais é do que um comando, que ele
+
+96
+00:04:29,870 --> 00:04:32,390
+pode ser executável. E o caminho desse
+
+97
+00:04:32,390 --> 00:04:34,990
+comando é o caminho do servidor mcp.
+
+98
+00:04:35,810 --> 00:04:37,600
+E aqui ele sobe um processo filho com o
+
+99
+00:04:37,600 --> 00:04:40,890
+Tokio, sobe um processo filho com o Tokio.
+
+100
+00:04:41,550 --> 00:04:44,290
+E esse processo filho, ele espera aqui
+
+101
+00:04:44,290 --> 00:04:46,530
+dentro dele o command.
+
+102
+00:04:47,190 --> 00:04:47,790
+Beleza.
+
+103
+00:04:48,350 --> 00:04:52,310
+E esse aqui é um result, e ele retorna um
+
+104
+00:04:52,310 --> 00:04:55,300
+resultado. E quando ele retorna um
+
+105
+00:04:55,300 --> 00:04:57,270
+resultado, a gente utiliza esse ponto de
+
+106
+00:04:57,270 --> 00:04:59,200
+interrogação para estar propagando e
+
+107
+00:04:59,190 --> 00:05:00,730
+buscando o resultado dele.
+
+108
+00:05:01,110 --> 00:05:02,860
+Beleza. Então aqui a gente já definiu o
+
+109
+00:05:02,830 --> 00:05:04,630
+mcp, que a gente vai estar subindo ele
+
+110
+00:05:04,630 --> 00:05:07,290
+aqui, junto com esse processo filho que o
+
+111
+00:05:07,280 --> 00:05:09,780
+Tokio permite. Logo mais abaixo, a gente
+
+112
+00:05:09,780 --> 00:05:12,270
+vai ter as tools. As tools, elas são
+
+113
+00:05:12,270 --> 00:05:15,660
+ferramentas que nos permitem acessar as
+
+114
+00:05:15,660 --> 00:05:19,070
+nossas funcionalidades do sistema.
+
+115
+00:05:19,550 --> 00:05:21,930
+Aqui dentro, então, a gente tem o nosso
+
+116
+00:05:21,930 --> 00:05:25,150
+servidor mcp, que ele tem algumas tools.
+
+117
+00:05:25,970 --> 00:05:30,300
+E aqui dentro do mcp, a gente tem a função
+
+118
+00:05:30,300 --> 00:05:33,980
+list all tools, que é a função que lista
+
+119
+00:05:33,980 --> 00:05:35,170
+todas as tools.
+
+120
+00:05:36,110 --> 00:05:38,770
+Ele propaga aqui uma função assíncrona,
+
+121
+00:05:38,770 --> 00:05:41,340
+esse list all tools, então ele propaga a
+
+122
+00:05:41,330 --> 00:05:43,570
+chamada através do all engine.
+
+123
+00:05:44,170 --> 00:05:46,640
+Depois ele faz uma forma dele ficar
+
+124
+00:05:46,640 --> 00:05:50,330
+iterável e a gente mapeia ele e transforma
+
+125
+00:05:50,330 --> 00:05:53,620
+ele, formata, no formato que a gente
+
+126
+00:05:53,620 --> 00:05:57,760
+espera em um json. Através desse json que
+
+127
+00:05:57,760 --> 00:06:01,850
+se realiza e formata esses valores.
+
+128
+00:06:02,330 --> 00:06:04,720
+Então aqui das tools que a gente tem, a
+
+129
+00:06:04,720 --> 00:06:07,720
+gente formatou e a gente quer um array de
+
+130
+00:06:07,720 --> 00:06:10,650
+tools, com todas as tools que ele tem.
+
+131
+00:06:11,130 --> 00:06:14,680
+E listando aqui pelos valores de name,
+
+132
+00:06:14,680 --> 00:06:17,910
+description e input schema.
+
+133
+00:06:18,390 --> 00:06:19,780
+E logo mais abaixo, a gente tem essa
+
+134
+00:06:19,780 --> 00:06:22,030
+função collect, que transforma isso em um
+
+135
+00:06:22,030 --> 00:06:25,180
+array, em um vetor. E logo mais abaixo
+
+136
+00:06:25,180 --> 00:06:28,420
+aqui a gente tem esse names, que ele pega,
+
+137
+00:06:28,420 --> 00:06:33,000
+lista as nossas tools e filtra ela através
+
+138
+00:06:33,000 --> 00:06:36,110
+do filter map, trazendo aqui para a gente
+
+139
+00:06:36,110 --> 00:06:39,110
+o nosso campo name. Nesse caso aqui, ele
+
+140
+00:06:39,110 --> 00:06:41,280
+vai listar as tools disponíveis e vai
+
+141
+00:06:41,280 --> 00:06:43,590
+listar os nomes das tools que estão aqui
+
+142
+00:06:43,590 --> 00:06:44,690
+disponíveis.
+
+143
+00:06:45,500 --> 00:06:48,230
+Aqui nele, então ele busca pelo name e
+
+144
+00:06:48,220 --> 00:06:51,310
+aqui ele faz esse collect, que identifica
+
+145
+00:06:51,310 --> 00:06:53,310
+que isso aqui é um vetor.
+
+146
+00:06:53,490 --> 00:06:55,380
+Então isso aqui vai ser um vetor com os
+
+147
+00:06:55,380 --> 00:06:58,200
+nomes das tools. Logo mais abaixo a gente
+
+148
+00:06:58,200 --> 00:07:00,870
+tem um print onde ele exibe então os nomes
+
+149
+00:07:00,870 --> 00:07:03,120
+das tools. Vou estar executando aqui só
+
+150
+00:07:03,120 --> 00:07:04,960
+para a gente ver. Ele deu um erro aqui
+
+151
+00:07:04,960 --> 00:07:07,280
+pessoal, informando que a variável de
+
+152
+00:07:07,280 --> 00:07:09,550
+ambiente ela não está informada.
+
+153
+00:07:09,550 --> 00:07:13,900
+Aqui dentro do terminal mesmo, você pega e
+
+154
+00:07:13,900 --> 00:07:17,790
+executa aqui esse nome aqui, export,
+
+155
+00:07:17,790 --> 00:07:20,710
+anthropic, que é o nome da chave aqui da
+
+156
+00:07:20,710 --> 00:07:22,900
+API que a gente está tentando encontrar
+
+157
+00:07:22,900 --> 00:07:23,500
+aqui.
+
+158
+00:07:24,080 --> 00:07:27,130
+A gente pega esse nome aqui, vem no
+
+159
+00:07:27,130 --> 00:07:30,940
+terminal, escreve aqui export, coloca o
+
+160
+00:07:30,940 --> 00:07:34,920
+nome e logo na frente você coloca o valor.
+
+161
+00:07:35,040 --> 00:07:36,180
+Pode colocar qualquer valor.
+
+162
+00:07:37,800 --> 00:07:39,540
+Agora ele já listou aqui para a gente.
+
+163
+00:07:39,540 --> 00:07:42,210
+Aqui naquele servidor MCP, a gente tem
+
+164
+00:07:42,210 --> 00:07:44,920
+então essas duas tools disponíveis.
+
+165
+00:07:45,460 --> 00:07:47,700
+Que é a tool de get_alerts e a tool de
+
+166
+00:07:47,700 --> 00:07:50,450
+get_forecast. duas tools aqui que a gente
+
+167
+00:07:50,450 --> 00:07:52,570
+viu naquela aula passada ali para o
+
+168
+00:07:52,560 --> 00:07:54,830
+servidor MCP. Então ele disponibiliza
+
+169
+00:07:54,830 --> 00:07:56,320
+essas duas tools para a gente.
+
+170
+00:07:56,800 --> 00:07:57,400
+Fechou.
+
+171
+00:07:58,110 --> 00:08:00,130
+Agora que a gente já viu que gente tem as
+
+172
+00:08:00,130 --> 00:08:03,090
+nossas tools disponíveis.
+
+173
+00:08:03,470 --> 00:08:06,670
+A pegar e vai estar mapeando o retorno que
+
+174
+00:08:06,670 --> 00:08:09,420
+a resposta do Claude vai trazer para a
+
+175
+00:08:09,420 --> 00:08:13,470
+gente. E quando a gente fala sobre mapear,
+
+176
+00:08:13,470 --> 00:08:16,700
+a gente pode entender sobre estruturar.
+
+177
+00:08:16,980 --> 00:08:19,050
+E quando a gente vai estruturar algo, a
+
+178
+00:08:19,040 --> 00:08:21,740
+gente pode utilizar, então, a struct.
+
+179
+00:08:22,240 --> 00:08:23,900
+Então vamos criar aqui uma struct chamada
+
+180
+00:08:23,900 --> 00:08:24,960
+Claude Response.
+
+181
+00:08:26,490 --> 00:08:28,590
+Que ela vai retornar a gente o content.
+
+182
+00:08:28,590 --> 00:08:32,870
+Que é um vetor dos valores.
+
+183
+00:08:33,590 --> 00:08:35,110
+E vai retornar o Stop Reason.
+
+184
+00:08:35,570 --> 00:08:38,520
+Que esse Stop Reason aqui é o motivo da
+
+185
+00:08:38,520 --> 00:08:40,110
+interrupção.
+
+186
+00:08:40,910 --> 00:08:43,660
+Ele vai interromper ali durante o loop do
+
+187
+00:08:43,660 --> 00:08:46,930
+agente. E ele vai nos informar qual que é
+
+188
+00:08:46,930 --> 00:08:50,330
+o tipo daquele retorno ali da interrupção.
+
+189
+00:08:50,730 --> 00:08:54,320
+E aqui dentro dessa struct, ela vai
+
+190
+00:08:54,320 --> 00:08:56,830
+precisar ser exibida.
+
+191
+00:08:57,290 --> 00:08:59,510
+Então a gente vai utilizar o debug.
+
+192
+00:09:00,150 --> 00:09:04,410
+E ela vai precisar ser desserializada.
+
+193
+00:09:04,870 --> 00:09:08,360
+Para pegar o valor que o Claude retorna e
+
+194
+00:09:08,360 --> 00:09:12,170
+retornar ali de uma forma formatada para o
+
+195
+00:09:12,170 --> 00:09:17,250
+cliente final. E para isso a gente utiliza
+
+196
+00:09:17,250 --> 00:09:20,910
+um atributo aqui do derive.
+
+197
+00:09:21,550 --> 00:09:22,420
+Debug.
+
+198
+00:09:23,300 --> 00:09:27,620
+E o Deserialize. Que é o atributo aqui do
+
+199
+00:09:27,620 --> 00:09:30,760
+serde. Que é o que faz a gente lidar com
+
+200
+00:09:30,760 --> 00:09:33,670
+esses valores. Tratar esses valores.
+
+201
+00:09:33,850 --> 00:09:36,140
+Beleza. Então aqui a gente criou uma
+
+202
+00:09:36,140 --> 00:09:38,320
+struct que representa a resposta do
+
+203
+00:09:38,320 --> 00:09:41,720
+Claude. Fechou. Agora a gente vai estar
+
+204
+00:09:41,720 --> 00:09:44,650
+criando aqui uma função assíncrona.
+
+205
+00:09:45,110 --> 00:09:47,550
+Que vai representar a pergunta a gente vai
+
+206
+00:09:47,550 --> 00:09:50,280
+estar fazendo aqui para o Claude.
+
+207
+00:09:50,680 --> 00:09:53,320
+Beleza. Então o que essa função vai ser?
+
+208
+00:09:53,640 --> 00:09:55,980
+Essa função vai ser uma função assíncrona.
+
+209
+00:09:55,980 --> 00:09:58,260
+Ela vai chamar ESC Claude.
+
+210
+00:09:58,800 --> 00:10:02,180
+E ela vai receber como parâmetro o HTTP
+
+211
+00:10:02,180 --> 00:10:04,750
+Client. A API Key.
+
+212
+00:10:05,490 --> 00:10:06,270
+As Tools.
+
+213
+00:10:07,050 --> 00:10:07,930
+E as mensagens.
+
+214
+00:10:08,850 --> 00:10:11,520
+E ela vai estar retornando um result no
+
+215
+00:10:11,520 --> 00:10:14,750
+formato aqui do Claude Response.
+
+216
+00:10:15,010 --> 00:10:17,130
+Que é o formato que o Claude vai retornar.
+
+217
+00:10:17,660 --> 00:10:21,950
+Aqui dentro da função a gente vai ter uma
+
+218
+00:10:21,950 --> 00:10:24,880
+variável chamada body.
+
+219
+00:10:25,400 --> 00:10:27,310
+Que ela vai representar o payload da
+
+220
+00:10:27,310 --> 00:10:28,420
+requisição.
+
+221
+00:10:29,220 --> 00:10:32,260
+Esse body ele vai ser um JSON que vai ter
+
+222
+00:10:32,260 --> 00:10:34,980
+aqui os campos de model.
+
+223
+00:10:35,900 --> 00:10:38,700
+Max tokens. Output config.
+
+224
+00:10:39,440 --> 00:10:42,640
+Fallbacks. System. Esse system aqui é o
+
+225
+00:10:42,640 --> 00:10:45,800
+system prompt. Onde a gente define qual
+
+226
+00:10:45,800 --> 00:10:48,500
+que vai ser a responsabilidade do agente.
+
+227
+00:10:48,600 --> 00:10:50,620
+Qual que vai ser o persona ali do agente.
+
+228
+00:10:51,060 --> 00:10:53,110
+E aqui a gente fala. Vai ser um assistente
+
+229
+00:10:53,110 --> 00:10:53,860
+de clima.
+
+230
+00:10:54,700 --> 00:10:56,240
+Responda sempre em português.
+
+231
+00:10:56,540 --> 00:10:57,580
+A gente vai ter as Tools.
+
+232
+00:10:57,820 --> 00:10:59,000
+Que estão a sua disponível.
+
+233
+00:10:59,160 --> 00:11:01,570
+E as mensagens. Que vai ser tratadas ali
+
+234
+00:11:01,570 --> 00:11:04,420
+entre a conversa. Logo mais abaixo então a
+
+235
+00:11:04,420 --> 00:11:06,420
+gente tem a requisição em si.
+
+236
+00:11:06,480 --> 00:11:08,200
+Que vai estar retornando aqui um response.
+
+237
+00:11:08,820 --> 00:11:10,540
+Essa requisição vai ser uma requisição
+
+238
+00:11:10,540 --> 00:11:14,170
+HTTP. Vai ser uma chamada post com a nossa
+
+239
+00:11:14,170 --> 00:11:16,300
+API URL que a gente definiu aqui em cima.
+
+240
+00:11:16,840 --> 00:11:19,290
+Que é da Anthropic. Essa API ela precisa
+
+241
+00:11:19,290 --> 00:11:21,930
+de alguns headers que estão definidos
+
+242
+00:11:21,930 --> 00:11:22,560
+aqui.
+
+243
+00:11:23,280 --> 00:11:25,420
+x-api-key. x-api-key.
+
+244
+00:11:26,160 --> 00:11:28,260
+Anthropic Versal. Anthropic Beta.
+
+245
+00:11:28,960 --> 00:11:30,280
+Passando esses valores aqui.
+
+246
+00:11:30,760 --> 00:11:32,340
+E logo mais abaixo no JSON.
+
+247
+00:11:32,660 --> 00:11:34,320
+É onde a gente passa o payload.
+
+248
+00:11:34,520 --> 00:11:35,740
+A referência do payload.
+
+249
+00:11:36,380 --> 00:11:40,300
+E na função send a gente faz esse envio.
+
+250
+00:11:40,700 --> 00:11:42,160
+Como esse envio ele é assíncrono.
+
+251
+00:11:43,440 --> 00:11:46,260
+Então a gente envia a requisição.
+
+252
+00:11:46,840 --> 00:11:48,920
+E aguarda ela aqui com o await.
+
+253
+00:11:49,540 --> 00:11:51,950
+E captura o resultado através desse
+
+254
+00:11:51,950 --> 00:11:54,260
+operator aqui. Beleza.
+
+255
+00:11:54,330 --> 00:11:57,320
+Então a gente vai ter aqui a resposta que
+
+256
+00:11:57,320 --> 00:11:59,460
+o Claude vai nos retornar.
+
+257
+00:12:00,300 --> 00:12:01,780
+E dentro dessa resposta a gente vai
+
+258
+00:12:01,780 --> 00:12:08,080
+verificar. Se o retorno da função ele não
+
+259
+00:12:08,080 --> 00:12:08,680
+é
+
+260
+00:12:10,150 --> 00:12:13,220
+Ou seja, deu erro. A gente retorna aqui
+
+261
+00:12:13,220 --> 00:12:16,830
+com o bail!. Uma mensagem tratada.
+
+262
+00:12:16,990 --> 00:12:19,570
+Informando qual que é o status do erro.
+
+263
+00:12:20,090 --> 00:12:22,750
+E a mensagem do erro através do text aqui.
+
+264
+00:12:23,450 --> 00:12:25,330
+Logo mais abaixo. Se não tiver dado erro.
+
+265
+00:12:25,410 --> 00:12:27,180
+A gente vai retornar então a resposta do
+
+266
+00:12:27,180 --> 00:12:30,550
+Claude. Com o resp. A response aqui.
+
+267
+00:12:30,790 --> 00:12:31,470
+Ponto JSON.
+
+268
+00:12:32,320 --> 00:12:34,520
+No formato do Claude response.
+
+269
+00:12:34,660 --> 00:12:36,260
+Que é aquela struct que a gente espera.
+
+270
+00:12:37,200 --> 00:12:38,900
+Chamando aqui também o await.
+
+271
+00:12:38,910 --> 00:12:40,600
+Porque essa chamada é uma chamada assim
+
+272
+00:12:40,600 --> 00:12:41,200
+também.
+
+273
+00:12:41,980 --> 00:12:46,280
+E o valor a gente devolve em um ok aqui.
+
+274
+00:12:47,600 --> 00:12:49,440
+Então aqui pessoal. Agora a gente vai
+
+275
+00:12:49,440 --> 00:12:52,020
+estar fazendo a nossa primeira tentativa
+
+276
+00:12:52,020 --> 00:12:53,760
+aqui dentro da função main.
+
+277
+00:12:53,940 --> 00:12:57,820
+De estar chamando o nosso agente ali.
+
+278
+00:12:57,940 --> 00:12:59,340
+Chamando o Claude e tudo mais.
+
+279
+00:12:59,620 --> 00:13:02,310
+Beleza. Vamos estar definindo aqui uma
+
+280
+00:13:02,310 --> 00:13:04,720
+primeira chamada de teste.
+
+281
+00:13:05,040 --> 00:13:08,310
+Por exemplo. Aqui a gente tem um vetor de
+
+282
+00:13:08,310 --> 00:13:12,420
+mensagem. Que é um dos valores estáticos.
+
+283
+00:13:12,920 --> 00:13:14,890
+Do tipo usuário. E o conteúdo está
+
+284
+00:13:14,890 --> 00:13:17,150
+estático aqui. E temos aqui também o
+
+285
+00:13:17,140 --> 00:13:19,500
+response. Como possível chamada.
+
+286
+00:13:20,060 --> 00:13:23,010
+Deixa eu só levar pouco mais para baixo.
+
+287
+00:13:23,790 --> 00:13:25,890
+Porque aqui a gente já tem as tools.
+
+288
+00:13:26,030 --> 00:13:28,430
+E ele chama a tool. A gente pode tirar
+
+289
+00:13:28,430 --> 00:13:31,310
+esse print gente estava fazendo aqui.
+
+290
+00:13:31,390 --> 00:13:32,990
+Que é mais questão de teste mesmo.
+
+291
+00:13:33,430 --> 00:13:34,620
+E vamos estar colando aqui para a gente
+
+292
+00:13:34,620 --> 00:13:35,490
+ver uma questão.
+
+293
+00:13:36,330 --> 00:13:38,560
+Aqui então. A gente tem uma mensagem
+
+294
+00:13:38,560 --> 00:13:40,750
+mocada. Com valor estático.
+
+295
+00:13:41,170 --> 00:13:43,740
+Conteúdo estático. Temos uma chamada aqui
+
+296
+00:13:43,740 --> 00:13:46,110
+também no response. É onde a gente chama a
+
+297
+00:13:46,110 --> 00:13:49,110
+nossa função. Passando o nosso HTTP.
+
+298
+00:13:49,490 --> 00:13:50,470
+O SAP e tudo mais.
+
+299
+00:13:51,350 --> 00:13:52,650
+Logo mais abaixo aqui.
+
+300
+00:13:52,770 --> 00:13:54,430
+A gente faz uma interação.
+
+301
+00:13:55,170 --> 00:13:57,840
+Nos valores. Que vai retornar para a
+
+302
+00:13:57,780 --> 00:14:01,070
+gente. E caso seja um valor em texto.
+
+303
+00:14:01,270 --> 00:14:02,390
+A gente retorna aqui.
+
+304
+00:14:02,960 --> 00:14:05,940
+Com essa formatação. Informando que o
+
+305
+00:14:05,910 --> 00:14:07,330
+Claude retornou esse texto.
+
+306
+00:14:07,960 --> 00:14:10,980
+Fechou. Vamos executar aqui então.
+
+307
+00:14:12,520 --> 00:14:14,220
+Aqui pessoal. Ele deu um erro.
+
+308
+00:14:14,700 --> 00:14:16,540
+Está falando que está unauthorized.
+
+309
+00:14:17,180 --> 00:14:20,840
+É por conta de que eu exportei aqui.
+
+310
+00:14:21,400 --> 00:14:24,930
+O valor da env. O valor da variável
+
+311
+00:14:24,930 --> 00:14:28,180
+ambiente. Com um valor aleatório.
+
+312
+00:14:28,180 --> 00:14:29,380
+Então eu vou vir aqui.
+
+313
+00:14:29,520 --> 00:14:30,880
+Como que faz para estar pegando esse
+
+314
+00:14:30,880 --> 00:14:31,480
+valor.
+
+315
+00:14:32,160 --> 00:14:33,820
+Você vem aqui em Anthropic.
+
+316
+00:14:35,520 --> 00:14:37,900
+Aqui olha. platform.claude.com.
+
+317
+00:14:38,000 --> 00:14:39,280
+Ou você vai no Google e escreve.
+
+318
+00:14:39,720 --> 00:14:41,560
+Claude Console. Porque ele vai vir aqui.
+
+319
+00:14:43,140 --> 00:14:45,680
+Na parte de gestão mesmo.
+
+320
+00:14:45,820 --> 00:14:47,000
+Em sua conta do console.
+
+321
+00:14:48,400 --> 00:14:51,120
+Aqui dentro você vem em chaves.
+
+322
+00:14:51,640 --> 00:14:53,140
+E dentro aqui da chave de API.
+
+323
+00:14:53,600 --> 00:14:54,900
+Você vem em criar chave.
+
+324
+00:14:55,420 --> 00:14:56,540
+E cria uma nova chave.
+
+325
+00:14:56,680 --> 00:14:57,960
+Ele expira em 3 horas.
+
+326
+00:14:57,990 --> 00:15:01,640
+Banco expira aqui. Eu vou criar a chave.
+
+327
+00:15:02,040 --> 00:15:04,520
+Copio aqui a chave. Posso até fechar aqui.
+
+328
+00:15:05,520 --> 00:15:07,080
+Exporta agora com o valor real.
+
+329
+00:15:07,650 --> 00:15:10,090
+valor real. Beleza. Agora eu vou chamar
+
+330
+00:15:10,090 --> 00:15:11,390
+aqui de novo. Aí agora.
+
+331
+00:15:11,650 --> 00:15:12,710
+Olha o que aconteceu.
+
+332
+00:15:13,310 --> 00:15:16,150
+A gente chamou. Fez a chamada aqui.
+
+333
+00:15:16,310 --> 00:15:18,540
+Da requisição em si. Só que ele não
+
+334
+00:15:18,540 --> 00:15:19,610
+retornou nada.
+
+335
+00:15:20,330 --> 00:15:21,910
+E isso foi de propósito.
+
+336
+00:15:22,130 --> 00:15:25,050
+É porque a gente precisa estar captando
+
+337
+00:15:25,050 --> 00:15:28,030
+esse valor dentro de um loop aqui.

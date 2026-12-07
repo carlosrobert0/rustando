@@ -31,6 +31,9 @@
 ⏱️ Capítulos
 0:00 ...        ← tempos reais, em ordem, cada capítulo com 10 s ou mais
 
+📖 Aula em texto (com o código explicado)
+https://rustando.vercel.app/curso/<slug>
+
 💻 Código da aula
 https://github.com/carlosrobert0/rustando/tree/main/<pasta>   ← conferir se a pasta foi enviada
 

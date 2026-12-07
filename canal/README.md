@@ -5,6 +5,8 @@ e os roteiros em `../roteiros/`.
 
 | Arquivo | Pra quê |
 |---|---|
+| [estrategia.md](estrategia.md) | Formato (curso em ordem + série de níveis), rascunho da série e blog/site do curso |
+| [identidade-visual.md](identidade-visual.md) | Logo, banner, thumbnails e página do canal, com banner novo e conceito de avatar em [identidade/](identidade/) |
 | [plano-de-melhorias.md](plano-de-melhorias.md) | **Comece aqui.** O que fazer, em que ordem, e o que já foi feito |
 | [padroes.md](padroes.md) | Como fazer título, descrição, abertura, thumbnail, Shorts e telas finais |
 | [melhorias-por-video.md](melhorias-por-video.md) | **O conteúdo dos vídeos publicados:** cortes no Editor, legendas corrigidas e capítulos de cada vídeo |
