@@ -64,12 +64,19 @@ Aulas longas do curso continuam sendo só gravadas por você: é o que dá a ret
 - **Roteiro** em `canal/narrados/<id>.json`: cenas com as falas e a tela de cada fala (capa, texto, lista, código Rust com linhas destacadas, barras).
 - **Gerar:** `cd ~/Documents/clipes && node scripts/narrado.mjs ~/Documents/rustando/canal/narrados/<id>.json` → `clipes/dados/narrados/<id>/<id>.mp4` + `.srt`.
   Short (9:16) sai com legenda queimada; 16:9 sai limpo, com o .srt pra subir junto.
-- **Voz do canal:** `clipes/dados/voz-canal.json`. Desde 06/12: **a voz do Carlos** (sotaque da Zona da Mata), clonada pelo Chatterbox
-  (MIT, local) a partir de 18 s da aula do agente (`~/.local/share/rustando-voz/referencias/carlos-aula-2.wav`; semelhança 0,88 com outro
-  trecho da voz dele, contra 0,72 do narrador neutro). Todo upload sai com "conteúdo alterado ou sintético" e a descrição avisa
-  "Narração gerada por IA a partir da voz do Carlos". Pra melhorar: gravar 20 s limpos (sem teclado) e trocar a `referencia`.
-  Alternativas: narrador neutro (`narrador-pt-br.wav`), Kokoro (`"motor": "kokoro"`) ou ElevenLabs (`"motor": "elevenlabs"`, `"voz"`: voice_id,
-  chave em `~/.local/share/rustando-voz/elevenlabs.key`; pago, precisa de conta dele).
+- **Voz do canal:** `clipes/dados/voz-canal.json`. Desde 07/12: **a voz do Carlos** clonada pelo Chatterbox (MIT, local) a partir
+  de uma gravação limpa de 1 min feita no Gravador do iPhone (sem perdas), trecho de 17 s "Pensa assim, cada valor tem um dono..."
+  (`~/.local/share/rustando-voz/referencias/carlos-ref-explicando.wav`; a gravação inteira, limpa, está em `carlos-gravacao-limpa.wav`).
+  Semelhança com a voz real: **0,95** (a referência antiga, tirada da aula, dava 0,84) e o "Rust" passou a sair com a pronúncia dele.
+  Todo upload sai com "conteúdo alterado ou sintético". Alternativas: narrador neutro (`narrador-pt-br.wav`), Kokoro (`"motor": "kokoro"`)
+  ou ElevenLabs (`"motor": "elevenlabs"`, `"voz"`: voice_id, chave em `~/.local/share/rustando-voz/elevenlabs.key`; pago, conta dele;
+  a mesma gravação serve pra clonar lá).
+- **Trilha de fundo (desde 07/12):** lofi gerado do zero por `clipes/voz/lofi.py` (síntese em numpy: piano elétrico, baixo, bateria
+  com swing e chiado de vinil; nenhum sample de terceiros, então sem licença nem Content ID). 4 faixas de 8 min em `clipes/dados/trilhas/*.flac`;
+  cada vídeo pega sempre a mesma (pelo id). Na montagem a trilha entra a −18 dB, abaixa mais quando a voz fala (sidechain) e sai em fade.
+  Config em `clipes/dados/trilha.json` (`volumeDb`, `ativa`). Faixa nova: `python voz/lofi.py dados/trilhas/lofi-5.wav 5 8` e converter pra FLAC.
+- **Vídeos já publicados ficam como estão** (decisão de 07/12): o YouTube não troca o áudio de vídeo publicado, reenviar perde views e
+  comentários e gasta ~2.200 unidades de cota por vídeo. Só vale refazer algum explicador que começar a performar.
 - Licenças: Kokoro (Apache 2.0) e Chatterbox (MIT) permitem uso comercial. O F5-TTS pt-BR foi descartado: licença não comercial.
 
 ## Playlists (06/12/2026)
