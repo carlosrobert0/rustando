@@ -4,3 +4,6 @@ target/
 # amostras de voz clonada e prévias (ficam só no Mac)
 canal/narrados/*.mp3
 canal/narrados/vozes-*/
+
+# banco local da API de gastos (dados de teste)
+expenses/*.db*
