@@ -1015,7 +1015,7 @@ Projeto do Curso de Rust: enums, Option, Result e traits na prática.
 13:15 O que você usou do curso
 
 💻 Código da aula
-https://github.com/carlosrobert0/rustando/tree/main/expenses   ← conferir se foi enviada
+https://github.com/carlosrobert0/rustando/tree/main/expenses
 
 📚 Referência
 https://docs.rs/axum/0.8
